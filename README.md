@@ -30,4 +30,5 @@
 - [用 Telegram 和 Foundry Hosted Agent 搭建低成本个人助理](docs/telegram-foundry-hosted-agent-assistant/telegram-foundry-hosted-agent-assistant.md)
 - [使用 PyTorch + MPS 微调 Qwen](docs/pytorch-mps-qwen-finetuning/pytorch-mps-qwen-finetuning.md)
 - [使用 PyTorch + CUDA 在 L4 上微调 Qwen](docs/pytorch-cuda-l4-qwen-finetuning/pytorch-cuda-l4-qwen-finetuning.md)
+- [在 A100 上安装 MiniMax H3：部署、视频评估与性能实测](docs/minimax-h3-a100-install-test-evaluation/minimax-h3-a100-install-test-evaluation.md)
 - [使用 Azure API Management 为 Foundry 模型自动启用低价 Flex 模式](docs/apim-foundry-flex-tier/apim-foundry-flex-tier.md)

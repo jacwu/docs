@@ -1,0 +1,146 @@
+[
+  {
+    "model": "base",
+    "revision": "ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66",
+    "library": "faster-whisper",
+    "version": "1.2.1",
+    "device": "cpu",
+    "compute_type": "int8",
+    "language": "zh",
+    "beam_size": 5,
+    "initial_prompt": null,
+    "segments": [
+      {
+        "start": 1.1799999999999997,
+        "end": 3.58,
+        "text": "大家好 欢迎来到我的频道",
+        "avg_logprob": -0.4695427268743515,
+        "no_speech_prob": 0.06703256070613861,
+        "words": [
+          {
+            "start": 1.1799999999999997,
+            "end": 1.58,
+            "word": "大家好",
+            "probability": 0.9494983553886414
+          },
+          {
+            "start": 2.08,
+            "end": 2.18,
+            "word": " 欢",
+            "probability": 0.9536348581314087
+          },
+          {
+            "start": 2.18,
+            "end": 2.36,
+            "word": "迎",
+            "probability": 0.999667763710022
+          },
+          {
+            "start": 2.36,
+            "end": 2.56,
+            "word": "来",
+            "probability": 0.9719703793525696
+          },
+          {
+            "start": 2.56,
+            "end": 2.74,
+            "word": "到",
+            "probability": 0.9867088794708252
+          },
+          {
+            "start": 2.74,
+            "end": 3.16,
+            "word": "我的",
+            "probability": 0.991353452205658
+          },
+          {
+            "start": 3.16,
+            "end": 3.36,
+            "word": "频",
+            "probability": 0.9825620651245117
+          },
+          {
+            "start": 3.36,
+            "end": 3.58,
+            "word": "道",
+            "probability": 0.9991137385368347
+          }
+        ]
+      }
+    ],
+    "text": "大家好 欢迎来到我的频道",
+    "elapsed_s": 6.443179416004568
+  },
+  {
+    "model": "small",
+    "revision": "536b0662742c02347bc0e980a01041f333bce120",
+    "library": "faster-whisper",
+    "version": "1.2.1",
+    "device": "cpu",
+    "compute_type": "int8",
+    "language": "zh",
+    "beam_size": 5,
+    "initial_prompt": null,
+    "segments": [
+      {
+        "start": 1.0800000000000005,
+        "end": 3.6,
+        "text": "大家好,欢迎来到我的频道。",
+        "avg_logprob": -0.3899465615932758,
+        "no_speech_prob": 0.042150162160396576,
+        "words": [
+          {
+            "start": 1.0800000000000005,
+            "end": 1.62,
+            "word": "大家好,",
+            "probability": 0.9601356387138367
+          },
+          {
+            "start": 1.9,
+            "end": 2.18,
+            "word": "欢",
+            "probability": 0.9539700746536255
+          },
+          {
+            "start": 2.18,
+            "end": 2.38,
+            "word": "迎",
+            "probability": 0.9998127818107605
+          },
+          {
+            "start": 2.38,
+            "end": 2.52,
+            "word": "来",
+            "probability": 0.9884230494499207
+          },
+          {
+            "start": 2.52,
+            "end": 2.78,
+            "word": "到",
+            "probability": 0.9900051951408386
+          },
+          {
+            "start": 2.78,
+            "end": 3.12,
+            "word": "我的",
+            "probability": 0.9923151731491089
+          },
+          {
+            "start": 3.12,
+            "end": 3.36,
+            "word": "频",
+            "probability": 0.9965403079986572
+          },
+          {
+            "start": 3.36,
+            "end": 3.6,
+            "word": "道。",
+            "probability": 0.9993300437927246
+          }
+        ]
+      }
+    ],
+    "text": "大家好,欢迎来到我的频道。",
+    "elapsed_s": 1.5698813339986373
+  }
+]

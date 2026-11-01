@@ -1,0 +1,1799 @@
+{
+  "created_jst": "2026-11-01T13:31:47.990523+09:00",
+  "completed_videos": 20,
+  "expected_videos": 20,
+  "measurement_notes": [
+    "server_execution_s 来自 ComfyUI execution_start/execution_success 的毫秒时间戳，排除安装、下载、排队及本地验收。",
+    "client_and_validation_s 为提交、轮询、复制、ffprobe、缩略图和音量检查的总时间，与纯生成时间不同。",
+    "批量脚本逐条提交；模型和加载节点已热身，不能把这些数据当成全新冷启动速度。",
+    "连续系统资源采样间隔目标2秒；每条既有显存峰值来自约3秒一次的nvidia-smi轮询。峰值是观测值，可能漏掉短暂尖峰。",
+    "连续监测从第6条中途开始；未覆盖的利用率、功耗、温度和内存区间保持缺失，不做回填。",
+    "逐节点计时来自实时WebSocket事件的接收时刻，接入前及断线区间不补齐；初始节点可能只有部分区间。",
+    "CPU百分比为整台VM口径；进程CPU百分比采用psutil口径，可因多线程超过100%。",
+    "GPU功耗是驱动报告的整卡功耗；能量只积分实际采到的区间，未外推缺失数据，且不包含CPU和整机能耗。",
+    "监测程序带来的CPU与进程调度开销未单独做对照测量。"
+  ],
+  "snapshot": {
+    "captured_utc": "2026-11-01T04:09:38.468510+00:00",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "python": "3.13.16",
+    "cpu_logical": 12,
+    "cpu_physical": 6,
+    "memory": {
+      "total": 89629184000,
+      "available": 41962041344,
+      "percent": 53.2,
+      "used": 46720135168,
+      "free": 1682616320,
+      "active": 3341393920,
+      "inactive": 81643454464,
+      "buffers": 519991296,
+      "cached": 40706441216,
+      "shared": 23015424,
+      "slab": 2022264832
+    },
+    "swap": {
+      "total": 0,
+      "used": 0,
+      "free": 0,
+      "percent": 0.0,
+      "sin": 0,
+      "sout": 0
+    },
+    "disk_content": {
+      "total": 253055008768,
+      "used": 47448342528,
+      "free": 205589889024,
+      "percent": 18.8
+    },
+    "lscpu": {
+      "args": [
+        "lscpu"
+      ],
+      "returncode": 0,
+      "stdout": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           46 bits physical, 48 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  12\nOn-line CPU(s) list:                     0-11\nVendor ID:                               GenuineIntel\nModel name:                              Intel(R) Xeon(R) CPU @ 2.20GHz\nCPU family:                              6\nModel:                                   85\nThread(s) per core:                      2\nCore(s) per socket:                      6\nSocket(s):                               1\nStepping:                                7\nBogoMIPS:                                4400.41\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch ssbd ibrs ibpb stibp ibrs_enhanced fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm mpx avx512f avx512dq rdseed adx smap clflushopt clwb avx512cd avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves arat avx512_vnni md_clear arch_capabilities\nHypervisor vendor:                       KVM\nVirtualization type:                     full\nL1d cache:                               192 KiB (6 instances)\nL1i cache:                               192 KiB (6 instances)\nL2 cache:                                6 MiB (6 instances)\nL3 cache:                                38.5 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-11\nVulnerability Gather data sampling:      Not affected\nVulnerability Indirect target selection: Vulnerable\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Vulnerable\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Vulnerable\nVulnerability Spec rstack overflow:      Not affected\nVulnerability Spec store bypass:         Vulnerable\nVulnerability Spectre v1:                Vulnerable: __user pointer sanitization and usercopy barriers only; no swapgs barriers\nVulnerability Spectre v2:                Vulnerable; IBPB: disabled; STIBP: disabled; PBRSB-eIBRS: Vulnerable; BHI: Vulnerable\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Vulnerable\nVulnerability Vmscape:                   Not affected\n",
+      "stderr": ""
+    },
+    "gpu_xml": {
+      "args": [
+        "nvidia-smi",
+        "-q",
+        "-x"
+      ],
+      "returncode": 0,
+      "stdout": "<?xml version=\"1.0\" ?>\n<!DOCTYPE nvidia_smi_log SYSTEM \"nvsmi_device_v13.dtd\">\n<nvidia_smi_log>\n\t<timestamp>Sun Nov  1 04:09:38 2026</timestamp>\n\t<driver_version>580.82.07</driver_version>\n\t<cuda_version>13.0</cuda_version>\n\t<attached_gpus>1</attached_gpus>\n\t<gpu id=\"00000000:00:04.0\">\n\t\t<product_name>NVIDIA A100-SXM4-40GB</product_name>\n\t\t<product_brand>NVIDIA</product_brand>\n\t\t<product_architecture>Ampere</product_architecture>\n\t\t<display_mode>Requested functionality has been deprecated</display_mode>\n\t\t<display_attached>Yes</display_attached>\n\t\t<display_active>Disabled</display_active>\n\t\t<persistence_mode>Disabled</persistence_mode>\n\t\t<addressing_mode>None</addressing_mode>\n\t\t<mig_mode>\n\t\t\t<current_mig>Disabled</current_mig>\n\t\t\t<pending_mig>Disabled</pending_mig>\n\t\t</mig_mode>\n\t\t<mig_devices>\n\t\t\tNone\n\t\t</mig_devices>\n\t\t<accounting_mode>Disabled</accounting_mode>\n\t\t<accounting_mode_buffer_size>4000</accounting_mode_buffer_size>\n\t\t<driver_model>\n\t\t\t<current_dm>N/A</current_dm>\n\t\t\t<pending_dm>N/A</pending_dm>\n\t\t</driver_model>\n\t\t<serial>1324321013951</serial>\n\t\t<uuid>GPU-85683414-3ecf-c093-1b80-fc6a1303c957</uuid>\n\t\t<pdi>0x7b5fcefbc1ef0c68</pdi>\n\t\t<minor_number>0</minor_number>\n\t\t<vbios_version>92.00.45.00.03</vbios_version>\n\t\t<multigpu_board>No</multigpu_board>\n\t\t<board_id>0x4</board_id>\n\t\t<board_part_number>692-2G506-0200-003</board_part_number>\n\t\t<gpu_part_number>20B0-884-A1</gpu_part_number>\n\t\t<gpu_fru_part_number>N/A</gpu_fru_part_number>\n\t\t<platformInfo>\n\t\t\t<chassis_serial_number>N/A</chassis_serial_number>\n\t\t\t<slot_number>N/A</slot_number>\n\t\t\t<tray_index>N/A</tray_index>\n\t\t\t<host_id>N/A</host_id>\n\t\t\t<peer_type>N/A</peer_type>\n\t\t\t<module_id>6</module_id>\n\t\t\t<gpu_fabric_guid>N/A</gpu_fabric_guid>\n\t\t</platformInfo>\n\t\t<inforom_version>\n\t\t\t<img_version>G506.0200.00.04</img_version>\n\t\t\t<oem_object>2.0</oem_object>\n\t\t\t<ecc_object>6.16</ecc_object>\n\t\t\t<pwr_object>N/A</pwr_object>\n\t\t</inforom_version>\n\t\t<inforom_bbx_flush>\n\t\t\t<latest_timestamp>N/A</latest_timestamp>\n\t\t\t<latest_duration>N/A</latest_duration>\n\t\t</inforom_bbx_flush>\n\t\t<gpu_operation_mode>\n\t\t\t<current_gom>N/A</current_gom>\n\t\t\t<pending_gom>N/A</pending_gom>\n\t\t</gpu_operation_mode>\n\t\t<c2c_mode>N/A</c2c_mode>\n\t\t<gpu_virtualization_mode>\n\t\t\t<virtualization_mode>Pass-Through</virtualization_mode>\n\t\t\t<host_vgpu_mode>N/A</host_vgpu_mode>\n\t\t\t<vgpu_heterogeneous_mode>N/A</vgpu_heterogeneous_mode>\n\t\t</gpu_virtualization_mode>\n\t\t<gpu_recovery_action>None</gpu_recovery_action>\n\t\t<gsp_firmware_version>580.82.07</gsp_firmware_version>\n\t\t<ibmnpu>\n\t\t\t<relaxed_ordering_mode>N/A</relaxed_ordering_mode>\n\t\t</ibmnpu>\n\t\t<pci>\n\t\t\t<pci_bus>00</pci_bus>\n\t\t\t<pci_device>04</pci_device>\n\t\t\t<pci_domain>0000</pci_domain>\n\t\t\t<pci_base_class>3</pci_base_class>\n\t\t\t<pci_sub_class>2</pci_sub_class>\n\t\t\t<pci_device_id>20B010DE</pci_device_id>\n\t\t\t<pci_bus_id>00000000:00:04.0</pci_bus_id>\n\t\t\t<pci_sub_system_id>134F10DE</pci_sub_system_id>\n\t\t\t<pci_gpu_link_info>\n\t\t\t\t<pcie_gen>\n\t\t\t\t\t<max_link_gen>4</max_link_gen>\n\t\t\t\t\t<current_link_gen>4</current_link_gen>\n\t\t\t\t\t<device_current_link_gen>4</device_current_link_gen>\n\t\t\t\t\t<max_device_link_gen>4</max_device_link_gen>\n\t\t\t\t\t<max_host_link_gen>N/A</max_host_link_gen>\n\t\t\t\t</pcie_gen>\n\t\t\t\t<link_widths>\n\t\t\t\t\t<max_link_width>16x</max_link_width>\n\t\t\t\t\t<current_link_width>16x</current_link_width>\n\t\t\t\t</link_widths>\n\t\t\t</pci_gpu_link_info>\n\t\t\t<pci_bridge_chip>\n\t\t\t\t<bridge_chip_type>N/A</bridge_chip_type>\n\t\t\t\t<bridge_chip_fw>N/A</bridge_chip_fw>\n\t\t\t</pci_bridge_chip>\n\t\t\t<replay_counter>0</replay_counter>\n\t\t\t<replay_rollover_counter>0</replay_rollover_counter>\n\t\t\t<tx_util>7400 KB/s</tx_util>\n\t\t\t<rx_util>23200 KB/s</rx_util>\n\t\t\t<atomic_caps_outbound>N/A</atomic_caps_outbound>\n\t\t\t<atomic_caps_inbound>N/A</atomic_caps_inbound>\n\t\t</pci>\n\t\t<fan_speed>N/A</fan_speed>\n\t\t<performance_state>P0</performance_state>\n\t\t<clocks_event_reasons>\n\t\t\t<clocks_event_reason_gpu_idle>Not Active</clocks_event_reason_gpu_idle>\n\t\t\t<clocks_event_reason_applications_clocks_setting>Not Active</clocks_event_reason_applications_clocks_setting>\n\t\t\t<clocks_event_reason_sw_power_cap>Not Active</clocks_event_reason_sw_power_cap>\n\t\t\t<clocks_event_reason_hw_slowdown>Not Active</clocks_event_reason_hw_slowdown>\n\t\t\t<clocks_event_reason_hw_thermal_slowdown>Not Active</clocks_event_reason_hw_thermal_slowdown>\n\t\t\t<clocks_event_reason_hw_power_brake_slowdown>Not Active</clocks_event_reason_hw_power_brake_slowdown>\n\t\t\t<clocks_event_reason_sync_boost>Not Active</clocks_event_reason_sync_boost>\n\t\t\t<clocks_event_reason_sw_thermal_slowdown>Not Active</clocks_event_reason_sw_thermal_slowdown>\n\t\t\t<clocks_event_reason_display_clocks_setting>Not Active</clocks_event_reason_display_clocks_setting>\n\t\t</clocks_event_reasons>\n\t\t<clocks_event_reasons_counters>\n\t\t\t<clocks_event_reasons_counters_sw_power_cap>0 us</clocks_event_reasons_counters_sw_power_cap>\n\t\t\t<clocks_event_reasons_counters_sync_boost>0 us</clocks_event_reasons_counters_sync_boost>\n\t\t\t<clocks_event_reasons_counters_sw_therm_slowdown>0 us</clocks_event_reasons_counters_sw_therm_slowdown>\n\t\t\t<clocks_event_reasons_counters_hw_therm_slowdown>0 us</clocks_event_reasons_counters_hw_therm_slowdown>\n\t\t\t<clocks_event_reasons_counters_hw_power_brake>0 us</clocks_event_reasons_counters_hw_power_brake>\n\t\t</clocks_event_reasons_counters>\n\t\t<sparse_operation_mode>N/A</sparse_operation_mode>\n\t\t<fb_memory_usage>\n\t\t\t<total>40960 MiB</total>\n\t\t\t<reserved>519 MiB</reserved>\n\t\t\t<used>37268 MiB</used>\n\t\t\t<free>3174 MiB</free>\n\t\t</fb_memory_usage>\n\t\t<bar1_memory_usage>\n\t\t\t<total>65536 MiB</total>\n\t\t\t<used>37269 MiB</used>\n\t\t\t<free>28267 MiB</free>\n\t\t</bar1_memory_usage>\n\t\t<cc_protected_memory_usage>\n\t\t\t<total>0 MiB</total>\n\t\t\t<used>0 MiB</used>\n\t\t\t<free>0 MiB</free>\n\t\t</cc_protected_memory_usage>\n\t\t<compute_mode>Default</compute_mode>\n\t\t<utilization>\n\t\t\t<gpu_util>100 %</gpu_util>\n\t\t\t<memory_util>30 %</memory_util>\n\t\t\t<encoder_util>0 %</encoder_util>\n\t\t\t<decoder_util>0 %</decoder_util>\n\t\t\t<jpeg_util>0 %</jpeg_util>\n\t\t\t<ofa_util>0 %</ofa_util>\n\t\t</utilization>\n\t\t<encoder_stats>\n\t\t\t<session_count>0</session_count>\n\t\t\t<average_fps>0</average_fps>\n\t\t\t<average_latency>0</average_latency>\n\t\t</encoder_stats>\n\t\t<fbc_stats>\n\t\t\t<session_count>0</session_count>\n\t\t\t<average_fps>0</average_fps>\n\t\t\t<average_latency>0</average_latency>\n\t\t</fbc_stats>\n\t\t<dram_encryption_mode>\n\t\t\t<current_dram_encryption>N/A</current_dram_encryption>\n\t\t\t<pending_dram_encryption>N/A</pending_dram_encryption>\n\t\t</dram_encryption_mode>\n\t\t<ecc_mode>\n\t\t\t<current_ecc>Enabled</current_ecc>\n\t\t\t<pending_ecc>Enabled</pending_ecc>\n\t\t</ecc_mode>\n\t\t<ecc_errors>\n\t\t\t<volatile>\n\t\t\t\t<sram_correctable>0</sram_correctable>\n\t\t\t\t<sram_uncorrectable_parity>0</sram_uncorrectable_parity>\n\t\t\t\t<sram_uncorrectable_secded>0</sram_uncorrectable_secded>\n\t\t\t\t<dram_correctable>0</dram_correctable>\n\t\t\t\t<dram_uncorrectable>0</dram_uncorrectable>\n\t\t\t</volatile>\n\t\t\t<aggregate>\n\t\t\t\t<sram_correctable>0</sram_correctable>\n\t\t\t\t<sram_uncorrectable_parity>0</sram_uncorrectable_parity>\n\t\t\t\t<sram_uncorrectable_secded>0</sram_uncorrectable_secded>\n\t\t\t\t<dram_correctable>0</dram_correctable>\n\t\t\t\t<dram_uncorrectable>0</dram_uncorrectable>\n\t\t\t\t<sram_threshold_exceeded>No</sram_threshold_exceeded>\n\t\t\t</aggregate>\n\t\t\t<aggregate_uncorrectable_sram_sources>\n\t\t\t\t<sram_l2>0</sram_l2>\n\t\t\t\t<sram_sm>0</sram_sm>\n\t\t\t\t<sram_microcontroller>0</sram_microcontroller>\n\t\t\t\t<sram_pcie>0</sram_pcie>\n\t\t\t\t<sram_other>0</sram_other>\n\t\t\t</aggregate_uncorrectable_sram_sources>\n\t\t\t<channel_repair_pending>No</channel_repair_pending>\n\t\t\t<tpc_repair_pending>No</tpc_repair_pending>\n\t\t</ecc_errors>\n\t\t<retired_pages>\n\t\t\t<multiple_single_bit_retirement>\n\t\t\t\t<retired_count>N/A</retired_count>\n\t\t\t\t<retired_pagelist>N/A</retired_pagelist>\n\t\t\t</multiple_single_bit_retirement>\n\t\t\t<double_bit_retirement>\n\t\t\t\t<retired_count>N/A</retired_count>\n\t\t\t\t<retired_pagelist>N/A</retired_pagelist>\n\t\t\t</double_bit_retirement>\n\t\t\t<pending_blacklist>N/A</pending_blacklist>\n\t\t\t<pending_retirement>N/A</pending_retirement>\n\t\t</retired_pages>\n\t\t<remapped_rows>\n\t\t\t<remapped_row_corr>0</remapped_row_corr>\n\t\t\t<remapped_row_unc>0</remapped_row_unc>\n\t\t\t<remapped_row_pending>No</remapped_row_pending>\n\t\t\t<remapped_row_failure>No</remapped_row_failure>\n\t\t\t<row_remapper_histogram>\n\t\t\t\t<row_remapper_histogram_max>640 bank(s)</row_remapper_histogram_max>\n\t\t\t\t<row_remapper_histogram_high>0 bank(s)</row_remapper_histogram_high>\n\t\t\t\t<row_remapper_histogram_partial>0 bank(s)</row_remapper_histogram_partial>\n\t\t\t\t<row_remapper_histogram_low>0 bank(s)</row_remapper_histogram_low>\n\t\t\t\t<row_remapper_histogram_none>0 bank(s)</row_remapper_histogram_none>\n\t\t\t</row_remapper_histogram>\n\t\t</remapped_rows>\n\t\t<temperature>\n\t\t\t<gpu_temp>65 C</gpu_temp>\n\t\t\t<gpu_temp_tlimit>N/A</gpu_temp_tlimit>\n\t\t\t<gpu_temp_max_threshold>92 C</gpu_temp_max_threshold>\n\t\t\t<gpu_temp_slow_threshold>89 C</gpu_temp_slow_threshold>\n\t\t\t<gpu_temp_max_gpu_threshold>85 C</gpu_temp_max_gpu_threshold>\n\t\t\t<gpu_target_temperature>N/A</gpu_target_temperature>\n\t\t\t<memory_temp>60 C</memory_temp>\n\t\t\t<gpu_temp_max_mem_threshold>95 C</gpu_temp_max_mem_threshold>\n\t\t</temperature>\n\t\t<supported_gpu_target_temp>\n\t\t\t<gpu_target_temp_min>N/A</gpu_target_temp_min>\n\t\t\t<gpu_target_temp_max>N/A</gpu_target_temp_max>\n\t\t</supported_gpu_target_temp>\n\t\t<gpu_power_readings>\n\t\t\t<power_state>P0</power_state>\n\t\t\t<average_power_draw>N/A</average_power_draw>\n\t\t\t<instant_power_draw>380.05 W</instant_power_draw>\n\t\t\t<current_power_limit>400.00 W</current_power_limit>\n\t\t\t<requested_power_limit>400.00 W</requested_power_limit>\n\t\t\t<default_power_limit>400.00 W</default_power_limit>\n\t\t\t<min_power_limit>100.00 W</min_power_limit>\n\t\t\t<max_power_limit>400.00 W</max_power_limit>\n\t\t</gpu_power_readings>\n\t\t<gpu_memory_power_readings>\n\t\t\t<average_power_draw>N/A</average_power_draw>\n\t\t\t<instant_power_draw>N/A</instant_power_draw>\n\t\t</gpu_memory_power_readings>\n\t\t<module_power_readings>\n\t\t\t<power_state>P0</power_state>\n\t\t\t<average_power_draw>N/A</average_power_draw>\n\t\t\t<instant_power_draw>N/A</instant_power_draw>\n\t\t\t<current_power_limit>N/A</current_power_limit>\n\t\t\t<requested_power_limit>N/A</requested_power_limit>\n\t\t\t<default_power_limit>N/A</default_power_limit>\n\t\t\t<min_power_limit>N/A</min_power_limit>\n\t\t\t<max_power_limit>N/A</max_power_limit>\n\t\t</module_power_readings>\n\t\t<power_smoothing>N/A</power_smoothing>\n\t\t<power_profiles>\n\t\t\t<power_profile_requested_profiles>N/A</power_profile_requested_profiles>\n\t\t\t<power_profile_enforced_profiles>N/A</power_profile_enforced_profiles>\n\t\t</power_profiles>\n\t\t<clocks>\n\t\t\t<graphics_clock>1410 MHz</graphics_clock>\n\t\t\t<sm_clock>1410 MHz</sm_clock>\n\t\t\t<mem_clock>1215 MHz</mem_clock>\n\t\t\t<video_clock>1275 MHz</video_clock>\n\t\t</clocks>\n\t\t<applications_clocks>\n\t\t\t<graphics_clock>1095 MHz</graphics_clock>\n\t\t\t<mem_clock>1215 MHz</mem_clock>\n\t\t</applications_clocks>\n\t\t<default_applications_clocks>\n\t\t\t<graphics_clock>1095 MHz</graphics_clock>\n\t\t\t<mem_clock>1215 MHz</mem_clock>\n\t\t</default_applications_clocks>\n\t\t<deferred_clocks>\n\t\t\t<mem_clock>N/A</mem_clock>\n\t\t</deferred_clocks>\n\t\t<max_clocks>\n\t\t\t<graphics_clock>1410 MHz</graphics_clock>\n\t\t\t<sm_clock>1410 MHz</sm_clock>\n\t\t\t<mem_clock>1215 MHz</mem_clock>\n\t\t\t<video_clock>1290 MHz</video_clock>\n\t\t</max_clocks>\n\t\t<max_customer_boost_clocks>\n\t\t\t<graphics_clock>1410 MHz</graphics_clock>\n\t\t</max_customer_boost_clocks>\n\t\t<clock_policy>\n\t\t\t<auto_boost>N/A</auto_boost>\n\t\t\t<auto_boost_default>N/A</auto_boost_default>\n\t\t</clock_policy>\n\t\t<fabric>\n\t\t\t<state>N/A</state>\n\t\t\t<status>N/A</status>\n\t\t\t<cliqueId>N/A</cliqueId>\n\t\t\t<clusterUuid>N/A</clusterUuid>\n\t\t\t<health>\n\t\t\t\t<summary>N/A</summary>\n\t\t\t\t<bandwidth>N/A</bandwidth>\n\t\t\t\t<route_recovery_in_progress>N/A</route_recovery_in_progress>\n\t\t\t\t<route_unhealthy>N/A</route_unhealthy>\n\t\t\t\t<access_timeout_recovery>N/A</access_timeout_recovery>\n\t\t\t\t<incorrect_configuration>N/A</incorrect_configuration>\n\t\t\t</health>\n\t\t</fabric>\n\t\t<supported_clocks>\n\t\t\t<supported_mem_clock>\n\t\t\t\t<value>1215 MHz</value>\n\t\t\t\t<supported_graphics_clock>1410 MHz</supported_graphics_clock>\n\t\t\t\t<supported_graphics_clock>1395 MHz</supported_graphics_clock>\n\t\t\t\t<supported_graphics_clock>1380 MHz</supported_graphics_clock>\n\t\t\t\t<supported_graphics_clock>1365 MHz</supported_graphics_clock>\n\t\t\t\t<supported_graphics_clock>1350 MHz</supported_graphics_clock>\n\t\t\t\t<supported_graphics_clock>1335 MHz</supported_graphics_clock>\n\t\t\t\t<supported_graphics_clock>1320 MHz</supported_graphics_clock>\n\t\t\t\t<supported_graphics_clock>1305 MHz</supported_graphics_clock>\n\t\t\t\t<supported_graphics_clock>1290 MHz</supported_graphics_clock>\n\t\t\t\t<supported_graphics_clock>1275 MHz</supported_graphics_clock>\n\t\t\t\t<supported_graphics_clock>1260 MHz</supported_graphics_clock>\n\t\t\t\t<supported_graphics_clock>1245 MHz</supported_graphics_clock>\n\t\t\t\t<supported_graphics_clock>1230 MHz</supported_graphics_clock>\n\t\t\t\t<supported_graphics_clock>1215 MHz</supported_graphics_clock>\n\t\t\t\t<supported_graphics_clock>1200 MHz</supported_graphics_clock>\n\t\t\t\t<supported_graphics_clock>1185 MHz</supported_graphics_clock>\n\t\t\t\t<supported_graphics_clock>1170 MHz</supported_graphics_clock>\n\t\t\t\t<supported_graphics_clock>1155 MHz</supported_graphics_clock>\n\t\t\t\t<supported_graphics_clock>1140 MHz</supported_graphics_clock>\n\t\t\t\t<supported_graphics_clock>1125 MHz</supported_graphics_clock>\n\t\t\t\t<supported_graphics_clock>1110 MHz</supported_graphics_clock>\n\t\t\t\t<supported_graphics_clock>1095 MHz</supported_graphics_clock>\n\t\t\t\t<supported_graphics_clock>1080 MHz</supported_graphics_clock>\n\t\t\t\t<supported_graphics_clock>1065 MHz</supported_graphics_clock>\n\t\t\t\t<supported_graphics_clock>1050 MHz</supported_graphics_clock>\n\t\t\t\t<supported_graphics_clock>1035 MHz</supported_graphics_clock>\n\t\t\t\t<supported_graphics_clock>1020 MHz</supported_graphics_clock>\n\t\t\t\t<supported_graphics_clock>1005 MHz</supported_graphics_clock>\n\t\t\t\t<supported_graphics_clock>990 MHz</supported_graphics_clock>\n\t\t\t\t<supported_graphics_clock>975 MHz</supported_graphics_clock>\n\t\t\t\t<supported_graphics_clock>960 MHz</supported_graphics_clock>\n\t\t\t\t<supported_graphics_clock>945 MHz</supported_graphics_clock>\n\t\t\t\t<supported_graphics_clock>930 MHz</supported_graphics_clock>\n\t\t\t\t<supported_graphics_clock>915 MHz</supported_graphics_clock>\n\t\t\t\t<supported_graphics_clock>900 MHz</supported_graphics_clock>\n\t\t\t\t<supported_graphics_clock>885 MHz</supported_graphics_clock>\n\t\t\t\t<supported_graphics_clock>870 MHz</supported_graphics_clock>\n\t\t\t\t<supported_graphics_clock>855 MHz</supported_graphics_clock>\n\t\t\t\t<supported_graphics_clock>840 MHz</supported_graphics_clock>\n\t\t\t\t<supported_graphics_clock>825 MHz</supported_graphics_clock>\n\t\t\t\t<supported_graphics_clock>810 MHz</supported_graphics_clock>\n\t\t\t\t<supported_graphics_clock>795 MHz</supported_graphics_clock>\n\t\t\t\t<supported_graphics_clock>780 MHz</supported_graphics_clock>\n\t\t\t\t<supported_graphics_clock>765 MHz</supported_graphics_clock>\n\t\t\t\t<supported_graphics_clock>750 MHz</supported_graphics_clock>\n\t\t\t\t<supported_graphics_clock>735 MHz</supported_graphics_clock>\n\t\t\t\t<supported_graphics_clock>720 MHz</supported_graphics_clock>\n\t\t\t\t<supported_graphics_clock>705 MHz</supported_graphics_clock>\n\t\t\t\t<supported_graphics_clock>690 MHz</supported_graphics_clock>\n\t\t\t\t<supported_graphics_clock>675 MHz</supported_graphics_clock>\n\t\t\t\t<supported_graphics_clock>660 MHz</supported_graphics_clock>\n\t\t\t\t<supported_graphics_clock>645 MHz</supported_graphics_clock>\n\t\t\t\t<supported_graphics_clock>630 MHz</supported_graphics_clock>\n\t\t\t\t<supported_graphics_clock>615 MHz</supported_graphics_clock>\n\t\t\t\t<supported_graphics_clock>600 MHz</supported_graphics_clock>\n\t\t\t\t<supported_graphics_clock>585 MHz</supported_graphics_clock>\n\t\t\t\t<supported_graphics_clock>570 MHz</supported_graphics_clock>\n\t\t\t\t<supported_graphics_clock>555 MHz</supported_graphics_clock>\n\t\t\t\t<supported_graphics_clock>540 MHz</supported_graphics_clock>\n\t\t\t\t<supported_graphics_clock>525 MHz</supported_graphics_clock>\n\t\t\t\t<supported_graphics_clock>510 MHz</supported_graphics_clock>\n\t\t\t\t<supported_graphics_clock>495 MHz</supported_graphics_clock>\n\t\t\t\t<supported_graphics_clock>480 MHz</supported_graphics_clock>\n\t\t\t\t<supported_graphics_clock>465 MHz</supported_graphics_clock>\n\t\t\t\t<supported_graphics_clock>450 MHz</supported_graphics_clock>\n\t\t\t\t<supported_graphics_clock>435 MHz</supported_graphics_clock>\n\t\t\t\t<supported_graphics_clock>420 MHz</supported_graphics_clock>\n\t\t\t\t<supported_graphics_clock>405 MHz</supported_graphics_clock>\n\t\t\t\t<supported_graphics_clock>390 MHz</supported_graphics_clock>\n\t\t\t\t<supported_graphics_clock>375 MHz</supported_graphics_clock>\n\t\t\t\t<supported_graphics_clock>360 MHz</supported_graphics_clock>\n\t\t\t\t<supported_graphics_clock>345 MHz</supported_graphics_clock>\n\t\t\t\t<supported_graphics_clock>330 MHz</supported_graphics_clock>\n\t\t\t\t<supported_graphics_clock>315 MHz</supported_graphics_clock>\n\t\t\t\t<supported_graphics_clock>300 MHz</supported_graphics_clock>\n\t\t\t\t<supported_graphics_clock>285 MHz</supported_graphics_clock>\n\t\t\t\t<supported_graphics_clock>270 MHz</supported_graphics_clock>\n\t\t\t\t<supported_graphics_clock>255 MHz</supported_graphics_clock>\n\t\t\t\t<supported_graphics_clock>240 MHz</supported_graphics_clock>\n\t\t\t\t<supported_graphics_clock>225 MHz</supported_graphics_clock>\n\t\t\t\t<supported_graphics_clock>210 MHz</supported_graphics_clock>\n\t\t\t</supported_mem_clock>\n\t\t</supported_clocks>\n\t\t<processes>\n\t\t\t<process_info>\n\t\t\t\t<gpu_instance_id>N/A</gpu_instance_id>\n\t\t\t\t<compute_instance_id>N/A</compute_instance_id>\n\t\t\t\t<pid>25624</pid>\n\t\t\t\t<type>C</type>\n\t\t\t\t<process_name>/usr/bin/python3</process_name>\n\t\t\t\t<used_memory>37182 MiB</used_memory>\n\t\t\t</process_info>\n\t\t</processes>\n\t\t<accounted_processes>\n\t\t</accounted_processes>\n\t\t<capabilities>\n\t\t\t<egm>disabled</egm>\n\t\t</capabilities>\n\t</gpu>\n\n</nvidia_smi_log>\n",
+      "stderr": ""
+    },
+    "gpu_status": {
+      "args": [
+        "nvidia-smi"
+      ],
+      "returncode": 0,
+      "stdout": "Sun Nov  1 04:09:38 2026       \n+-----------------------------------------------------------------------------------------+\n| NVIDIA-SMI 580.82.07              Driver Version: 580.82.07      CUDA Version: 13.0     |\n+-----------------------------------------+------------------------+----------------------+\n| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n|                                         |                        |               MIG M. |\n|=========================================+========================+======================|\n|   0  NVIDIA A100-SXM4-40GB          Off |   00000000:00:04.0 Off |                    0 |\n| N/A   61C    P0            380W /  400W |   37268MiB /  40960MiB |     85%      Default |\n|                                         |                        |             Disabled |\n+-----------------------------------------+------------------------+----------------------+\n\n+-----------------------------------------------------------------------------------------+\n| Processes:                                                                              |\n|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n|        ID   ID                                                               Usage      |\n|=========================================================================================|\n|    0   N/A  N/A           25624      C   /usr/bin/python3                      37182MiB |\n+-----------------------------------------------------------------------------------------+\n",
+      "stderr": ""
+    },
+    "os_release": "PRETTY_NAME=\"Ubuntu 24.04.4 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"24.04\"\nVERSION=\"24.04.4 LTS (Noble Numbat)\"\nVERSION_CODENAME=noble\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=noble\nLOGO=ubuntu-logo\n",
+    "cgroup_cpu_max": "max 100000\n",
+    "cgroup_memory_max": "max\n",
+    "versions": {
+      "torch": "2.14.1+cu130",
+      "torchvision": "0.29.1+cu130",
+      "torchaudio": "2.11.0+cu130",
+      "comfy-kitchen": "0.2.40",
+      "comfyui-frontend-package": "1.57.6",
+      "transformers": "5.21.0",
+      "numpy": "2.1.3",
+      "safetensors": "0.8.0",
+      "huggingface-hub": "1.33.0",
+      "psutil": "5.9.5"
+    },
+    "ffmpeg": {
+      "args": [
+        "ffmpeg",
+        "-version"
+      ],
+      "returncode": 0,
+      "stdout": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers\nbuilt with gcc 13 (Ubuntu 13.2.0-23ubuntu3)\nconfiguration: --prefix=/usr --extra-version=3ubuntu5 --toolchain=hardened --libdir=/usr/lib/x86_64-linux-gnu --incdir=/usr/include/x86_64-linux-gnu --arch=amd64 --enable-gpl --disable-stripping --disable-omx --enable-gnutls --enable-libaom --enable-libass --enable-libbs2b --enable-libcaca --enable-libcdio --enable-libcodec2 --enable-libdav1d --enable-libflite --enable-libfontconfig --enable-libfreetype --enable-libfribidi --enable-libglslang --enable-libgme --enable-libgsm --enable-libharfbuzz --enable-libmp3lame --enable-libmysofa --enable-libopenjpeg --enable-libopenmpt --enable-libopus --enable-librubberband --enable-libshine --enable-libsnappy --enable-libsoxr --enable-libspeex --enable-libtheora --enable-libtwolame --enable-libvidstab --enable-libvorbis --enable-libvpx --enable-libwebp --enable-libx265 --enable-libxml2 --enable-libxvid --enable-libzimg --enable-openal --enable-opencl --enable-opengl --disable-sndio --enable-libvpl --disable-libmfx --enable-libdc1394 --enable-libdrm --enable-libiec61883 --enable-chromaprint --enable-frei0r --enable-ladspa --enable-libbluray --enable-libjack --enable-libpulse --enable-librabbitmq --enable-librist --enable-libsrt --enable-libssh --enable-libsvtav1 --enable-libx264 --enable-libzmq --enable-libzvbi --enable-lv2 --enable-sdl2 --enable-libplacebo --enable-librav1e --enable-pocketsphinx --enable-librsvg --enable-libjxl --enable-shared\nlibavutil      58. 29.100 / 58. 29.100\nlibavcodec     60. 31.102 / 60. 31.102\nlibavformat    60. 16.100 / 60. 16.100\nlibavdevice    60.  3.100 / 60.  3.100\nlibavfilter     9. 12.100 /  9. 12.100\nlibswscale      7.  5.100 /  7.  5.100\nlibswresample   4. 12.100 /  4. 12.100\nlibpostproc    57.  3.100 / 57.  3.100\n",
+      "stderr": ""
+    },
+    "comfy_revision": "6d352802d8f8b9133f664a1757d6c6d26390c335"
+  },
+  "comfy_system_stats": {
+    "system": {
+      "os": "linux",
+      "ram_total": 89629184000,
+      "ram_free": 42401091584,
+      "comfyui_version": "0.43.0",
+      "required_frontend_version": "1.57.6",
+      "installed_templates_version": "0.11.100",
+      "required_templates_version": "0.11.100",
+      "comfy_package_versions": [
+        {
+          "name": "comfyui-frontend-package",
+          "installed": "1.57.6",
+          "required": "1.57.6"
+        },
+        {
+          "name": "comfyui-workflow-templates",
+          "installed": "0.11.100",
+          "required": "0.11.100"
+        },
+        {
+          "name": "comfyui-embedded-docs",
+          "installed": "0.5.15",
+          "required": "0.5.15"
+        },
+        {
+          "name": "comfy-aimdo",
+          "installed": "0.6.0",
+          "required": "0.6.0"
+        },
+        {
+          "name": "comfy-kitchen",
+          "installed": "0.2.40",
+          "required": "0.2.40"
+        }
+      ],
+      "python_version": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+      "pytorch_version": "2.14.1+cu130",
+      "embedded_python": false,
+      "deploy_environment": "local-git",
+      "argv": [
+        "main.py",
+        "--listen",
+        "127.0.0.1",
+        "--port",
+        "8188",
+        "--disable-auto-launch",
+        "--preview-method",
+        "none",
+        "--reserve-vram",
+        "4"
+      ]
+    },
+    "devices": [
+      {
+        "name": "cuda:0 NVIDIA A100-SXM4-40GB : cudaMallocAsync",
+        "type": "cuda",
+        "index": 0,
+        "vram_total": 42405855232,
+        "vram_free": 3780776522,
+        "torch_vram_total": 134217728,
+        "torch_vram_free": 58921546
+      }
+    ]
+  },
+  "telemetry_start_jst": "2026-11-01T13:09:01.125588+09:00",
+  "telemetry_end_jst": "2026-11-01T13:28:23.077264+09:00",
+  "telemetry_sample_count": 582,
+  "telemetry_window_stats": {
+    "gpu_util_percent": {
+      "min": 0.0,
+      "mean": 91.08247422680412,
+      "max": 100.0,
+      "p50": 100.0
+    },
+    "gpu_memory_mib": {
+      "min": 35220.0,
+      "mean": 36899.87628865979,
+      "max": 37268.0,
+      "p50": 36956.0
+    },
+    "gpu_power_w": {
+      "min": 55.78,
+      "mean": 367.46245704467356,
+      "max": 449.91,
+      "p50": 394.94
+    },
+    "gpu_temperature_c": {
+      "min": 45.0,
+      "mean": 63.807560137457045,
+      "max": 67.0,
+      "p50": 65.0
+    },
+    "cpu_percent": {
+      "min": 4.5,
+      "mean": 12.12044673539519,
+      "max": 43.6,
+      "p50": 9.3
+    },
+    "system_memory_used_gib": {
+      "min": 43.0308723449707,
+      "mean": 43.17433987778077,
+      "max": 43.73316192626953,
+      "p50": 43.11794471740723
+    },
+    "swap_used_gib": {
+      "min": 0.0,
+      "mean": 0.0,
+      "max": 0.0,
+      "p50": 0.0
+    }
+  },
+  "server_latency_s": {
+    "min": 76.54500007629395,
+    "mean": 77.65455000400543,
+    "max": 88.375,
+    "p50": 77.0184999704361,
+    "p90": 77.56640017032623,
+    "total": 1553.0910000801086
+  },
+  "batch_wall_elapsed_s": 1608.5,
+  "output_duration_s": 103.33375999999996,
+  "rows": [
+    {
+      "id": "01_reference_host",
+      "title": "参考主播·中文问候",
+      "category": "人物参考 / 口型",
+      "reference": true,
+      "width": 480,
+      "height": 864,
+      "frames": 124,
+      "fps": 24,
+      "duration_s": 5.166688,
+      "steps": 20,
+      "seed": 2026110101,
+      "attempt": 1,
+      "server_start_ts": 1793505693.544,
+      "server_end_ts": 1793505781.919,
+      "server_start_jst": "2026-11-01T13:01:33.544000+09:00",
+      "server_execution_s": 88.375,
+      "client_and_validation_s": 91.86,
+      "effective_generated_fps": 1.4031117397454032,
+      "real_time_factor": 17.104768083538236,
+      "runner_observed_peak_gpu_mib": 37490,
+      "telemetry_samples": 0,
+      "telemetry_coverage_fraction": 0.0,
+      "telemetry_gpu_util_percent": {
+        "min": null,
+        "mean": null,
+        "max": null,
+        "p50": null
+      },
+      "telemetry_gpu_memory_mib": {
+        "min": null,
+        "mean": null,
+        "max": null,
+        "p50": null
+      },
+      "telemetry_gpu_power_w": {
+        "min": null,
+        "mean": null,
+        "max": null,
+        "p50": null
+      },
+      "telemetry_gpu_temperature_c": {
+        "min": null,
+        "mean": null,
+        "max": null,
+        "p50": null
+      },
+      "telemetry_cpu_percent": {
+        "min": null,
+        "mean": null,
+        "max": null,
+        "p50": null
+      },
+      "telemetry_system_memory_used_gib": {
+        "min": null,
+        "mean": null,
+        "max": null,
+        "p50": null
+      },
+      "telemetry_comfy_rss_gib": {
+        "min": null,
+        "mean": null,
+        "max": null,
+        "p50": null
+      },
+      "gpu_energy_wh_observed": null,
+      "phase_received_time_s": {},
+      "phase_event_count": 0,
+      "phase_coverage_fraction": 0.0,
+      "cached_node_count": 6,
+      "mean_audio_volume_db": -20.6,
+      "video": "videos/01_reference_host.mp4"
+    },
+    {
+      "id": "02_barista_latte",
+      "title": "咖啡师·拉花",
+      "category": "人物 / 手部 / 液体",
+      "reference": false,
+      "width": 864,
+      "height": 480,
+      "frames": 124,
+      "fps": 24,
+      "duration_s": 5.166688,
+      "steps": 20,
+      "seed": 2026110102,
+      "attempt": 1,
+      "server_start_ts": 1793505785.408,
+      "server_end_ts": 1793505862.384,
+      "server_start_jst": "2026-11-01T13:03:05.408000+09:00",
+      "server_execution_s": 76.9760000705719,
+      "client_and_validation_s": 79.7,
+      "effective_generated_fps": 1.610891705029052,
+      "real_time_factor": 14.898519142354232,
+      "runner_observed_peak_gpu_mib": 37236,
+      "telemetry_samples": 0,
+      "telemetry_coverage_fraction": 0.0,
+      "telemetry_gpu_util_percent": {
+        "min": null,
+        "mean": null,
+        "max": null,
+        "p50": null
+      },
+      "telemetry_gpu_memory_mib": {
+        "min": null,
+        "mean": null,
+        "max": null,
+        "p50": null
+      },
+      "telemetry_gpu_power_w": {
+        "min": null,
+        "mean": null,
+        "max": null,
+        "p50": null
+      },
+      "telemetry_gpu_temperature_c": {
+        "min": null,
+        "mean": null,
+        "max": null,
+        "p50": null
+      },
+      "telemetry_cpu_percent": {
+        "min": null,
+        "mean": null,
+        "max": null,
+        "p50": null
+      },
+      "telemetry_system_memory_used_gib": {
+        "min": null,
+        "mean": null,
+        "max": null,
+        "p50": null
+      },
+      "telemetry_comfy_rss_gib": {
+        "min": null,
+        "mean": null,
+        "max": null,
+        "p50": null
+      },
+      "gpu_energy_wh_observed": null,
+      "phase_received_time_s": {},
+      "phase_event_count": 0,
+      "phase_coverage_fraction": 0.0,
+      "cached_node_count": 6,
+      "mean_audio_volume_db": -38.0,
+      "video": "videos/02_barista_latte.mp4"
+    },
+    {
+      "id": "03_violinist",
+      "title": "小提琴手·弓弦同步",
+      "category": "人物 / 乐器 / 音画同步",
+      "reference": false,
+      "width": 864,
+      "height": 480,
+      "frames": 124,
+      "fps": 24,
+      "duration_s": 5.166688,
+      "steps": 20,
+      "seed": 2026110103,
+      "attempt": 1,
+      "server_start_ts": 1793505865.108,
+      "server_end_ts": 1793505942.09,
+      "server_start_jst": "2026-11-01T13:04:25.108000+09:00",
+      "server_execution_s": 76.98199987411499,
+      "client_and_validation_s": 79.65,
+      "effective_generated_fps": 1.6107661557607145,
+      "real_time_factor": 14.899680389858066,
+      "runner_observed_peak_gpu_mib": 37236,
+      "telemetry_samples": 0,
+      "telemetry_coverage_fraction": 0.0,
+      "telemetry_gpu_util_percent": {
+        "min": null,
+        "mean": null,
+        "max": null,
+        "p50": null
+      },
+      "telemetry_gpu_memory_mib": {
+        "min": null,
+        "mean": null,
+        "max": null,
+        "p50": null
+      },
+      "telemetry_gpu_power_w": {
+        "min": null,
+        "mean": null,
+        "max": null,
+        "p50": null
+      },
+      "telemetry_gpu_temperature_c": {
+        "min": null,
+        "mean": null,
+        "max": null,
+        "p50": null
+      },
+      "telemetry_cpu_percent": {
+        "min": null,
+        "mean": null,
+        "max": null,
+        "p50": null
+      },
+      "telemetry_system_memory_used_gib": {
+        "min": null,
+        "mean": null,
+        "max": null,
+        "p50": null
+      },
+      "telemetry_comfy_rss_gib": {
+        "min": null,
+        "mean": null,
+        "max": null,
+        "p50": null
+      },
+      "gpu_energy_wh_observed": null,
+      "phase_received_time_s": {},
+      "phase_event_count": 0,
+      "phase_coverage_fraction": 0.0,
+      "cached_node_count": 6,
+      "mean_audio_volume_db": -30.8,
+      "video": "videos/03_violinist.mp4"
+    },
+    {
+      "id": "04_potter",
+      "title": "陶艺师·拉坯",
+      "category": "人物 / 手部 / 材料形变",
+      "reference": false,
+      "width": 864,
+      "height": 480,
+      "frames": 124,
+      "fps": 24,
+      "duration_s": 5.166688,
+      "steps": 20,
+      "seed": 2026110104,
+      "attempt": 1,
+      "server_start_ts": 1793505944.757,
+      "server_end_ts": 1793506022.111,
+      "server_start_jst": "2026-11-01T13:05:44.757000+09:00",
+      "server_execution_s": 77.35400009155273,
+      "client_and_validation_s": 79.69,
+      "effective_generated_fps": 1.6030198807203138,
+      "real_time_factor": 14.971680134653523,
+      "runner_observed_peak_gpu_mib": 37236,
+      "telemetry_samples": 0,
+      "telemetry_coverage_fraction": 0.0,
+      "telemetry_gpu_util_percent": {
+        "min": null,
+        "mean": null,
+        "max": null,
+        "p50": null
+      },
+      "telemetry_gpu_memory_mib": {
+        "min": null,
+        "mean": null,
+        "max": null,
+        "p50": null
+      },
+      "telemetry_gpu_power_w": {
+        "min": null,
+        "mean": null,
+        "max": null,
+        "p50": null
+      },
+      "telemetry_gpu_temperature_c": {
+        "min": null,
+        "mean": null,
+        "max": null,
+        "p50": null
+      },
+      "telemetry_cpu_percent": {
+        "min": null,
+        "mean": null,
+        "max": null,
+        "p50": null
+      },
+      "telemetry_system_memory_used_gib": {
+        "min": null,
+        "mean": null,
+        "max": null,
+        "p50": null
+      },
+      "telemetry_comfy_rss_gib": {
+        "min": null,
+        "mean": null,
+        "max": null,
+        "p50": null
+      },
+      "gpu_energy_wh_observed": null,
+      "phase_received_time_s": {},
+      "phase_event_count": 0,
+      "phase_coverage_fraction": 0.0,
+      "cached_node_count": 6,
+      "mean_audio_volume_db": -42.3,
+      "video": "videos/04_potter.mp4"
+    },
+    {
+      "id": "05_dancer",
+      "title": "街舞者·转身定格",
+      "category": "人物 / 全身动作",
+      "reference": false,
+      "width": 864,
+      "height": 480,
+      "frames": 124,
+      "fps": 24,
+      "duration_s": 5.166688,
+      "steps": 20,
+      "seed": 2026110105,
+      "attempt": 1,
+      "server_start_ts": 1793506024.45,
+      "server_end_ts": 1793506101.633,
+      "server_start_jst": "2026-11-01T13:07:04.450000+09:00",
+      "server_execution_s": 77.18299984931946,
+      "client_and_validation_s": 79.6,
+      "effective_generated_fps": 1.6065713983918615,
+      "real_time_factor": 14.938583450233391,
+      "runner_observed_peak_gpu_mib": 37236,
+      "telemetry_samples": 0,
+      "telemetry_coverage_fraction": 0.0,
+      "telemetry_gpu_util_percent": {
+        "min": null,
+        "mean": null,
+        "max": null,
+        "p50": null
+      },
+      "telemetry_gpu_memory_mib": {
+        "min": null,
+        "mean": null,
+        "max": null,
+        "p50": null
+      },
+      "telemetry_gpu_power_w": {
+        "min": null,
+        "mean": null,
+        "max": null,
+        "p50": null
+      },
+      "telemetry_gpu_temperature_c": {
+        "min": null,
+        "mean": null,
+        "max": null,
+        "p50": null
+      },
+      "telemetry_cpu_percent": {
+        "min": null,
+        "mean": null,
+        "max": null,
+        "p50": null
+      },
+      "telemetry_system_memory_used_gib": {
+        "min": null,
+        "mean": null,
+        "max": null,
+        "p50": null
+      },
+      "telemetry_comfy_rss_gib": {
+        "min": null,
+        "mean": null,
+        "max": null,
+        "p50": null
+      },
+      "gpu_energy_wh_observed": null,
+      "phase_received_time_s": {},
+      "phase_event_count": 0,
+      "phase_coverage_fraction": 0.0,
+      "cached_node_count": 6,
+      "mean_audio_volume_db": -14.0,
+      "video": "videos/05_dancer.mp4"
+    },
+    {
+      "id": "06_chef_egg",
+      "title": "厨师·打鸡蛋",
+      "category": "人物 / 手部 / 物理",
+      "reference": false,
+      "width": 864,
+      "height": 480,
+      "frames": 124,
+      "fps": 24,
+      "duration_s": 5.166688,
+      "steps": 20,
+      "seed": 2026110106,
+      "attempt": 1,
+      "server_start_ts": 1793506104.251,
+      "server_end_ts": 1793506181.521,
+      "server_start_jst": "2026-11-01T13:08:24.251000+09:00",
+      "server_execution_s": 77.26999998092651,
+      "client_and_validation_s": 79.59,
+      "effective_generated_fps": 1.6047625214262768,
+      "real_time_factor": 14.95542211585575,
+      "runner_observed_peak_gpu_mib": 37236,
+      "telemetry_samples": 21,
+      "telemetry_coverage_fraction": 0.5357230051898235,
+      "telemetry_gpu_util_percent": {
+        "min": 0.0,
+        "mean": 90.95238095238095,
+        "max": 100.0,
+        "p50": 100.0
+      },
+      "telemetry_gpu_memory_mib": {
+        "min": 36372.0,
+        "mean": 36925.52380952381,
+        "max": 37236.0,
+        "p50": 36956.0
+      },
+      "telemetry_gpu_power_w": {
+        "min": 57.53,
+        "mean": 362.3847619047619,
+        "max": 420.07,
+        "p50": 394.98
+      },
+      "telemetry_gpu_temperature_c": {
+        "min": 49.0,
+        "mean": 64.76190476190476,
+        "max": 67.0,
+        "p50": 66.0
+      },
+      "telemetry_cpu_percent": {
+        "min": 8.9,
+        "mean": 14.019047619047619,
+        "max": 43.6,
+        "p50": 9.3
+      },
+      "telemetry_system_memory_used_gib": {
+        "min": 43.0308723449707,
+        "mean": 43.13467261904762,
+        "max": 43.656742095947266,
+        "p50": 43.06678009033203
+      },
+      "telemetry_comfy_rss_gib": {
+        "min": 43.16941452026367,
+        "mean": 43.24497168404715,
+        "max": 43.744441986083984,
+        "p50": 43.16941452026367
+      },
+      "gpu_energy_wh_observed": 4.095427786552575,
+      "phase_received_time_s": {},
+      "phase_event_count": 0,
+      "phase_coverage_fraction": 0.0,
+      "cached_node_count": 6,
+      "mean_audio_volume_db": -45.3,
+      "video": "videos/06_chef_egg.mp4"
+    },
+    {
+      "id": "07_watchmaker",
+      "title": "钟表匠·精密装配",
+      "category": "人物 / 微动作 / 机械",
+      "reference": false,
+      "width": 864,
+      "height": 480,
+      "frames": 124,
+      "fps": 24,
+      "duration_s": 5.166688,
+      "steps": 20,
+      "seed": 2026110107,
+      "attempt": 1,
+      "server_start_ts": 1793506183.841,
+      "server_end_ts": 1793506260.787,
+      "server_start_jst": "2026-11-01T13:09:43.841000+09:00",
+      "server_execution_s": 76.94599986076355,
+      "client_and_validation_s": 79.65,
+      "effective_generated_fps": 1.6115197700255022,
+      "real_time_factor": 14.892712674108356,
+      "runner_observed_peak_gpu_mib": 37236,
+      "telemetry_samples": 38,
+      "telemetry_coverage_fraction": 0.9877595549276099,
+      "telemetry_gpu_util_percent": {
+        "min": 0.0,
+        "mean": 96.52631578947368,
+        "max": 100.0,
+        "p50": 100.0
+      },
+      "telemetry_gpu_memory_mib": {
+        "min": 35220.0,
+        "mean": 36908.84210526316,
+        "max": 37268.0,
+        "p50": 36956.0
+      },
+      "telemetry_gpu_power_w": {
+        "min": 78.67,
+        "mean": 383.5121052631579,
+        "max": 421.7,
+        "p50": 396.275
+      },
+      "telemetry_gpu_temperature_c": {
+        "min": 53.0,
+        "mean": 64.60526315789474,
+        "max": 67.0,
+        "p50": 65.0
+      },
+      "telemetry_cpu_percent": {
+        "min": 8.9,
+        "mean": 11.871052631578948,
+        "max": 29.8,
+        "p50": 9.350000000000001
+      },
+      "telemetry_system_memory_used_gib": {
+        "min": 43.058982849121094,
+        "mean": 43.11232617026881,
+        "max": 43.662498474121094,
+        "p50": 43.07890701293945
+      },
+      "telemetry_comfy_rss_gib": {
+        "min": 43.16941452026367,
+        "mean": 43.19906214663857,
+        "max": 43.74444580078125,
+        "p50": 43.16941452026367
+      },
+      "gpu_energy_wh_observed": 7.960703993240331,
+      "phase_received_time_s": {
+        "sampling_including_model_transfer": 30.676082372665405,
+        "audio_vae_decode": 0.2695484161376953,
+        "video_vae_decode": 4.999410629272461,
+        "create_video": 0.002111673355102539,
+        "save_video": 2.566288471221924
+      },
+      "phase_event_count": 5,
+      "phase_coverage_fraction": 0.5005255845962622,
+      "cached_node_count": 6,
+      "mean_audio_volume_db": -64.5,
+      "video": "videos/07_watchmaker.mp4"
+    },
+    {
+      "id": "08_rain_umbrella",
+      "title": "雨中行人·打开伞",
+      "category": "人物 / 衣物 / 天气",
+      "reference": false,
+      "width": 864,
+      "height": 480,
+      "frames": 124,
+      "fps": 24,
+      "duration_s": 5.166688,
+      "steps": 20,
+      "seed": 2026110108,
+      "attempt": 1,
+      "server_start_ts": 1793506263.495,
+      "server_end_ts": 1793506340.703,
+      "server_start_jst": "2026-11-01T13:11:03.495000+09:00",
+      "server_execution_s": 77.20800018310547,
+      "client_and_validation_s": 79.71,
+      "effective_generated_fps": 1.6060511825966641,
+      "real_time_factor": 14.943422204535182,
+      "runner_observed_peak_gpu_mib": 37236,
+      "telemetry_samples": 38,
+      "telemetry_coverage_fraction": 0.9844025743277515,
+      "telemetry_gpu_util_percent": {
+        "min": 0.0,
+        "mean": 96.21052631578948,
+        "max": 100.0,
+        "p50": 100.0
+      },
+      "telemetry_gpu_memory_mib": {
+        "min": 35636.0,
+        "mean": 36901.26315789474,
+        "max": 37268.0,
+        "p50": 36956.0
+      },
+      "telemetry_gpu_power_w": {
+        "min": 78.94,
+        "mean": 383.27815789473686,
+        "max": 422.41,
+        "p50": 394.66999999999996
+      },
+      "telemetry_gpu_temperature_c": {
+        "min": 52.0,
+        "mean": 64.63157894736842,
+        "max": 67.0,
+        "p50": 65.5
+      },
+      "telemetry_cpu_percent": {
+        "min": 8.8,
+        "mean": 11.647368421052631,
+        "max": 23.8,
+        "p50": 9.25
+      },
+      "telemetry_system_memory_used_gib": {
+        "min": 43.08320236206055,
+        "mean": 43.15379684849789,
+        "max": 43.65530014038086,
+        "p50": 43.11861801147461
+      },
+      "telemetry_comfy_rss_gib": {
+        "min": 43.16999816894531,
+        "mean": 43.199648505763,
+        "max": 43.745079040527344,
+        "p50": 43.16999816894531
+      },
+      "gpu_energy_wh_observed": 7.96157459852232,
+      "phase_received_time_s": {
+        "conditioning": 0.7454323768615723,
+        "guider": 0.001435995101928711,
+        "noise": 0.0016379356384277344,
+        "sampling_including_model_transfer": 68.25427317619324,
+        "audio_vae_decode": 0.27088093757629395,
+        "video_vae_decode": 5.044077634811401,
+        "create_video": 0.0019180774688720703,
+        "save_video": 2.6563913822174072
+      },
+      "phase_event_count": 8,
+      "phase_coverage_fraction": 0.9969957431006342,
+      "cached_node_count": 6,
+      "mean_audio_volume_db": -19.1,
+      "video": "videos/08_rain_umbrella.mp4"
+    },
+    {
+      "id": "09_astronaut_greenhouse",
+      "title": "宇航员·温室番茄",
+      "category": "人物 / 科幻 / 物体互动",
+      "reference": false,
+      "width": 864,
+      "height": 480,
+      "frames": 124,
+      "fps": 24,
+      "duration_s": 5.166688,
+      "steps": 20,
+      "seed": 2026110109,
+      "attempt": 1,
+      "server_start_ts": 1793506343.206,
+      "server_end_ts": 1793506420.185,
+      "server_start_jst": "2026-11-01T13:12:23.206000+09:00",
+      "server_execution_s": 76.97899985313416,
+      "client_and_validation_s": 79.71,
+      "effective_generated_fps": 1.6108289304430528,
+      "real_time_factor": 14.89909974303348,
+      "runner_observed_peak_gpu_mib": 37236,
+      "telemetry_samples": 38,
+      "telemetry_coverage_fraction": 0.9873334659199023,
+      "telemetry_gpu_util_percent": {
+        "min": 0.0,
+        "mean": 95.47368421052632,
+        "max": 100.0,
+        "p50": 100.0
+      },
+      "telemetry_gpu_memory_mib": {
+        "min": 36284.0,
+        "mean": 36940.84210526316,
+        "max": 37268.0,
+        "p50": 36956.0
+      },
+      "telemetry_gpu_power_w": {
+        "min": 78.07,
+        "mean": 381.29894736842107,
+        "max": 434.56,
+        "p50": 393.33500000000004
+      },
+      "telemetry_gpu_temperature_c": {
+        "min": 52.0,
+        "mean": 64.86842105263158,
+        "max": 67.0,
+        "p50": 65.0
+      },
+      "telemetry_cpu_percent": {
+        "min": 8.8,
+        "mean": 11.255263157894737,
+        "max": 29.5,
+        "p50": 9.2
+      },
+      "telemetry_system_memory_used_gib": {
+        "min": 43.088741302490234,
+        "mean": 43.138390490883275,
+        "max": 43.666107177734375,
+        "p50": 43.106346130371094
+      },
+      "telemetry_comfy_rss_gib": {
+        "min": 43.17005157470703,
+        "mean": 43.20385149905556,
+        "max": 43.74516296386719,
+        "p50": 43.17005157470703
+      },
+      "gpu_energy_wh_observed": 7.917889157253836,
+      "phase_received_time_s": {
+        "conditioning": 0.404496431350708,
+        "guider": 0.0013298988342285156,
+        "noise": 0.0015151500701904297,
+        "sampling_including_model_transfer": 68.26530909538269,
+        "audio_vae_decode": 0.26523566246032715,
+        "video_vae_decode": 5.002381086349487,
+        "create_video": 0.0017879009246826172,
+        "save_video": 2.5976388454437256
+      },
+      "phase_event_count": 8,
+      "phase_coverage_fraction": 0.9942931736817021,
+      "cached_node_count": 6,
+      "mean_audio_volume_db": -39.0,
+      "video": "videos/09_astronaut_greenhouse.mp4"
+    },
+    {
+      "id": "10_librarian_robot",
+      "title": "图书管理员·递书给机器人",
+      "category": "双主体 / 交互",
+      "reference": false,
+      "width": 864,
+      "height": 480,
+      "frames": 124,
+      "fps": 24,
+      "duration_s": 5.166688,
+      "steps": 20,
+      "seed": 2026110110,
+      "attempt": 1,
+      "server_start_ts": 1793506422.927,
+      "server_end_ts": 1793506499.798,
+      "server_start_jst": "2026-11-01T13:13:42.927000+09:00",
+      "server_execution_s": 76.87100005149841,
+      "client_and_validation_s": 79.61,
+      "effective_generated_fps": 1.6130920622462088,
+      "real_time_factor": 14.878196641929689,
+      "runner_observed_peak_gpu_mib": 37236,
+      "telemetry_samples": 39,
+      "telemetry_coverage_fraction": 0.9999937162773876,
+      "telemetry_gpu_util_percent": {
+        "min": 0.0,
+        "mean": 94.74358974358974,
+        "max": 100.0,
+        "p50": 100.0
+      },
+      "telemetry_gpu_memory_mib": {
+        "min": 36348.0,
+        "mean": 36927.89743589744,
+        "max": 37268.0,
+        "p50": 36956.0
+      },
+      "telemetry_gpu_power_w": {
+        "min": 56.38,
+        "mean": 376.868717948718,
+        "max": 435.58,
+        "p50": 394.98
+      },
+      "telemetry_gpu_temperature_c": {
+        "min": 47.0,
+        "mean": 64.07692307692308,
+        "max": 67.0,
+        "p50": 65.0
+      },
+      "telemetry_cpu_percent": {
+        "min": 8.8,
+        "mean": 11.787179487179488,
+        "max": 37.1,
+        "p50": 9.4
+      },
+      "telemetry_system_memory_used_gib": {
+        "min": 43.06534194946289,
+        "mean": 43.15435663859049,
+        "max": 43.66743850708008,
+        "p50": 43.112361907958984
+      },
+      "telemetry_comfy_rss_gib": {
+        "min": 43.170135498046875,
+        "mean": 43.217804346329125,
+        "max": 43.74523162841797,
+        "p50": 43.170135498046875
+      },
+      "gpu_energy_wh_observed": 8.12838959204389,
+      "phase_received_time_s": {
+        "conditioning": 0.6702790260314941,
+        "guider": 0.002260923385620117,
+        "noise": 0.0016777515411376953,
+        "sampling_including_model_transfer": 68.23013830184937,
+        "audio_vae_decode": 0.26476573944091797,
+        "video_vae_decode": 5.016093492507935,
+        "create_video": 0.0017971992492675781,
+        "save_video": 2.484194278717041
+      },
+      "phase_event_count": 8,
+      "phase_coverage_fraction": 0.9974009270252528,
+      "cached_node_count": 6,
+      "mean_audio_volume_db": -14.0,
+      "video": "videos/10_librarian_robot.mp4"
+    },
+    {
+      "id": "11_juice_ice",
+      "title": "橙汁·冰块飞溅",
+      "category": "物体 / 液体 / 透明材质",
+      "reference": false,
+      "width": 864,
+      "height": 480,
+      "frames": 124,
+      "fps": 24,
+      "duration_s": 5.166688,
+      "steps": 20,
+      "seed": 2026110111,
+      "attempt": 1,
+      "server_start_ts": 1793506502.922,
+      "server_end_ts": 1793506579.66,
+      "server_start_jst": "2026-11-01T13:15:02.922000+09:00",
+      "server_execution_s": 76.73800015449524,
+      "client_and_validation_s": 79.61,
+      "effective_generated_fps": 1.6158878228563818,
+      "real_time_factor": 14.852454832669448,
+      "runner_observed_peak_gpu_mib": 37236,
+      "telemetry_samples": 39,
+      "telemetry_coverage_fraction": 0.9999973622276676,
+      "telemetry_gpu_util_percent": {
+        "min": 0.0,
+        "mean": 94.6923076923077,
+        "max": 100.0,
+        "p50": 100.0
+      },
+      "telemetry_gpu_memory_mib": {
+        "min": 36348.0,
+        "mean": 36927.89743589744,
+        "max": 37268.0,
+        "p50": 36956.0
+      },
+      "telemetry_gpu_power_w": {
+        "min": 56.66,
+        "mean": 382.5882051282051,
+        "max": 426.49,
+        "p50": 397.92
+      },
+      "telemetry_gpu_temperature_c": {
+        "min": 46.0,
+        "mean": 64.28205128205128,
+        "max": 67.0,
+        "p50": 65.0
+      },
+      "telemetry_cpu_percent": {
+        "min": 8.8,
+        "mean": 11.687179487179487,
+        "max": 32.2,
+        "p50": 9.3
+      },
+      "telemetry_system_memory_used_gib": {
+        "min": 43.08685302734375,
+        "mean": 43.16321045313126,
+        "max": 43.68074417114258,
+        "p50": 43.12049102783203
+      },
+      "telemetry_comfy_rss_gib": {
+        "min": 43.17026901245117,
+        "mean": 43.21794451200045,
+        "max": 43.74534225463867,
+        "p50": 43.1702766418457
+      },
+      "gpu_energy_wh_observed": 8.252670879809726,
+      "phase_received_time_s": {
+        "conditioning": 0.04966402053833008,
+        "guider": 0.0013778209686279297,
+        "noise": 0.0015637874603271484,
+        "sampling_including_model_transfer": 68.23787522315979,
+        "audio_vae_decode": 0.27182936668395996,
+        "video_vae_decode": 5.015995502471924,
+        "create_video": 0.0018472671508789062,
+        "save_video": 2.3287296295166016
+      },
+      "phase_event_count": 8,
+      "phase_coverage_fraction": 0.9891954763627466,
+      "cached_node_count": 6,
+      "mean_audio_volume_db": -33.1,
+      "video": "videos/11_juice_ice.mp4"
+    },
+    {
+      "id": "12_mechanical_gears",
+      "title": "机械表·齿轮运转",
+      "category": "物体 / 机械 / 微距",
+      "reference": false,
+      "width": 864,
+      "height": 480,
+      "frames": 124,
+      "fps": 24,
+      "duration_s": 5.166688,
+      "steps": 20,
+      "seed": 2026110112,
+      "attempt": 1,
+      "server_start_ts": 1793506582.534,
+      "server_end_ts": 1793506659.963,
+      "server_start_jst": "2026-11-01T13:16:22.534000+09:00",
+      "server_execution_s": 77.42900013923645,
+      "client_and_validation_s": 79.72,
+      "effective_generated_fps": 1.601467147670994,
+      "real_time_factor": 14.98619621297753,
+      "runner_observed_peak_gpu_mib": 37236,
+      "telemetry_samples": 39,
+      "telemetry_coverage_fraction": 0.9999973334217266,
+      "telemetry_gpu_util_percent": {
+        "min": 0.0,
+        "mean": 92.58974358974359,
+        "max": 100.0,
+        "p50": 100.0
+      },
+      "telemetry_gpu_memory_mib": {
+        "min": 36372.0,
+        "mean": 36918.8717948718,
+        "max": 37236.0,
+        "p50": 36956.0
+      },
+      "telemetry_gpu_power_w": {
+        "min": 58.4,
+        "mean": 375.7946153846154,
+        "max": 430.63,
+        "p50": 395.91
+      },
+      "telemetry_gpu_temperature_c": {
+        "min": 50.0,
+        "mean": 64.2051282051282,
+        "max": 67.0,
+        "p50": 65.0
+      },
+      "telemetry_cpu_percent": {
+        "min": 8.8,
+        "mean": 12.207692307692307,
+        "max": 36.5,
+        "p50": 9.2
+      },
+      "telemetry_system_memory_used_gib": {
+        "min": 43.110557556152344,
+        "mean": 43.17985984606621,
+        "max": 43.70256042480469,
+        "p50": 43.1260871887207
+      },
+      "telemetry_comfy_rss_gib": {
+        "min": 43.17031478881836,
+        "mean": 43.22464096851838,
+        "max": 43.745399475097656,
+        "p50": 43.17031478881836
+      },
+      "gpu_energy_wh_observed": 8.074298457957967,
+      "phase_received_time_s": {
+        "conditioning": 0.8690221309661865,
+        "guider": 0.0013608932495117188,
+        "noise": 0.0015854835510253906,
+        "sampling_including_model_transfer": 68.244873046875,
+        "audio_vae_decode": 0.27158069610595703,
+        "video_vae_decode": 5.001919507980347,
+        "create_video": 0.0018749237060546875,
+        "save_video": 2.9628403186798096
+      },
+      "phase_event_count": 8,
+      "phase_coverage_fraction": 0.9990450201088792,
+      "cached_node_count": 6,
+      "mean_audio_volume_db": -22.4,
+      "video": "videos/12_mechanical_gears.mp4"
+    },
+    {
+      "id": "13_origami_crane",
+      "title": "折纸鹤·轻振翅膀",
+      "category": "物体 / 风格化 / 形变",
+      "reference": false,
+      "width": 864,
+      "height": 480,
+      "frames": 124,
+      "fps": 24,
+      "duration_s": 5.166688,
+      "steps": 20,
+      "seed": 2026110113,
+      "attempt": 1,
+      "server_start_ts": 1793506662.257,
+      "server_end_ts": 1793506739.073,
+      "server_start_jst": "2026-11-01T13:17:42.257000+09:00",
+      "server_execution_s": 76.81599998474121,
+      "client_and_validation_s": 79.64,
+      "effective_generated_fps": 1.614247032189016,
+      "real_time_factor": 14.867551511672703,
+      "runner_observed_peak_gpu_mib": 37236,
+      "telemetry_samples": 39,
+      "telemetry_coverage_fraction": 0.9999960582223038,
+      "telemetry_gpu_util_percent": {
+        "min": 0.0,
+        "mean": 94.82051282051282,
+        "max": 100.0,
+        "p50": 100.0
+      },
+      "telemetry_gpu_memory_mib": {
+        "min": 36372.0,
+        "mean": 36933.64102564102,
+        "max": 37236.0,
+        "p50": 36956.0
+      },
+      "telemetry_gpu_power_w": {
+        "min": 57.53,
+        "mean": 377.0423076923077,
+        "max": 426.49,
+        "p50": 395.59
+      },
+      "telemetry_gpu_temperature_c": {
+        "min": 50.0,
+        "mean": 64.7948717948718,
+        "max": 67.0,
+        "p50": 66.0
+      },
+      "telemetry_cpu_percent": {
+        "min": 8.8,
+        "mean": 11.907692307692308,
+        "max": 33.7,
+        "p50": 9.2
+      },
+      "telemetry_system_memory_used_gib": {
+        "min": 43.11581039428711,
+        "mean": 43.19107378446139,
+        "max": 43.73316192626953,
+        "p50": 43.139461517333984
+      },
+      "telemetry_comfy_rss_gib": {
+        "min": 43.170372009277344,
+        "mean": 43.22469349396535,
+        "max": 43.745296478271484,
+        "p50": 43.170372009277344
+      },
+      "gpu_energy_wh_observed": 8.060348666063613,
+      "phase_received_time_s": {
+        "conditioning": 0.21698474884033203,
+        "guider": 0.001300811767578125,
+        "noise": 0.0016603469848632812,
+        "sampling_including_model_transfer": 68.26404356956482,
+        "audio_vae_decode": 0.26625585556030273,
+        "video_vae_decode": 4.9964280128479,
+        "create_video": 0.0022068023681640625,
+        "save_video": 2.4146931171417236
+      },
+      "phase_event_count": 8,
+      "phase_coverage_fraction": 0.9915066298714444,
+      "cached_node_count": 6,
+      "mean_audio_volume_db": -18.2,
+      "video": "videos/13_origami_crane.mp4"
+    },
+    {
+      "id": "14_robot_towel",
+      "title": "机器人·折红毛巾",
+      "category": "物体 / 机器人 / 布料",
+      "reference": false,
+      "width": 864,
+      "height": 480,
+      "frames": 124,
+      "fps": 24,
+      "duration_s": 5.166688,
+      "steps": 20,
+      "seed": 2026110114,
+      "attempt": 1,
+      "server_start_ts": 1793506741.904,
+      "server_end_ts": 1793506818.959,
+      "server_start_jst": "2026-11-01T13:19:01.904000+09:00",
+      "server_execution_s": 77.0550000667572,
+      "client_and_validation_s": 79.72,
+      "effective_generated_fps": 1.6092401517431916,
+      "real_time_factor": 14.913809401062577,
+      "runner_observed_peak_gpu_mib": 37236,
+      "telemetry_samples": 38,
+      "telemetry_coverage_fraction": 0.9863601769096487,
+      "telemetry_gpu_util_percent": {
+        "min": 0.0,
+        "mean": 94.07894736842105,
+        "max": 100.0,
+        "p50": 100.0
+      },
+      "telemetry_gpu_memory_mib": {
+        "min": 36372.0,
+        "mean": 36945.47368421053,
+        "max": 37236.0,
+        "p50": 36948.0
+      },
+      "telemetry_gpu_power_w": {
+        "min": 79.27,
+        "mean": 393.78263157894736,
+        "max": 431.17,
+        "p50": 401.105
+      },
+      "telemetry_gpu_temperature_c": {
+        "min": 53.0,
+        "mean": 65.23684210526316,
+        "max": 67.0,
+        "p50": 66.0
+      },
+      "telemetry_cpu_percent": {
+        "min": 8.8,
+        "mean": 11.328947368421053,
+        "max": 27.3,
+        "p50": 9.149999999999999
+      },
+      "telemetry_system_memory_used_gib": {
+        "min": 43.097068786621094,
+        "mean": 43.15617531224301,
+        "max": 43.69295883178711,
+        "p50": 43.13471031188965
+      },
+      "telemetry_comfy_rss_gib": {
+        "min": 43.17045593261719,
+        "mean": 43.200108879490905,
+        "max": 43.74557876586914,
+        "p50": 43.17045593261719
+      },
+      "gpu_energy_wh_observed": 8.171853193851643,
+      "phase_received_time_s": {
+        "conditioning": 0.7551376819610596,
+        "guider": 0.0017185211181640625,
+        "noise": 0.0019731521606445312,
+        "sampling_including_model_transfer": 68.30805039405823,
+        "audio_vae_decode": 0.27135801315307617,
+        "video_vae_decode": 4.995567798614502,
+        "create_video": 0.0018260478973388672,
+        "save_video": 2.6042251586914062
+      },
+      "phase_event_count": 8,
+      "phase_coverage_fraction": 0.998505699837739,
+      "cached_node_count": 6,
+      "mean_audio_volume_db": -14.0,
+      "video": "videos/14_robot_towel.mp4"
+    },
+    {
+      "id": "15_dog_ball",
+      "title": "金毛犬·接球",
+      "category": "动物 / 快动作",
+      "reference": false,
+      "width": 864,
+      "height": 480,
+      "frames": 124,
+      "fps": 24,
+      "duration_s": 5.166688,
+      "steps": 20,
+      "seed": 2026110115,
+      "attempt": 1,
+      "server_start_ts": 1793506821.63,
+      "server_end_ts": 1793506898.917,
+      "server_start_jst": "2026-11-01T13:20:21.630000+09:00",
+      "server_execution_s": 77.28699994087219,
+      "client_and_validation_s": 79.72,
+      "effective_generated_fps": 1.6044095397009228,
+      "real_time_factor": 14.958712417098187,
+      "runner_observed_peak_gpu_mib": 37236,
+      "telemetry_samples": 38,
+      "telemetry_coverage_fraction": 0.9834001785256555,
+      "telemetry_gpu_util_percent": {
+        "min": 0.0,
+        "mean": 95.52631578947368,
+        "max": 100.0,
+        "p50": 100.0
+      },
+      "telemetry_gpu_memory_mib": {
+        "min": 35636.0,
+        "mean": 36901.26315789474,
+        "max": 37268.0,
+        "p50": 36956.0
+      },
+      "telemetry_gpu_power_w": {
+        "min": 78.39,
+        "mean": 382.07447368421055,
+        "max": 436.46,
+        "p50": 393.635
+      },
+      "telemetry_gpu_temperature_c": {
+        "min": 52.0,
+        "mean": 64.5,
+        "max": 67.0,
+        "p50": 65.0
+      },
+      "telemetry_cpu_percent": {
+        "min": 8.8,
+        "mean": 11.723684210526315,
+        "max": 33.4,
+        "p50": 9.2
+      },
+      "telemetry_system_memory_used_gib": {
+        "min": 43.10323715209961,
+        "mean": 43.160768910458216,
+        "max": 43.72564697265625,
+        "p50": 43.13488006591797
+      },
+      "telemetry_comfy_rss_gib": {
+        "min": 43.17055130004883,
+        "mean": 43.20020143609298,
+        "max": 43.745628356933594,
+        "p50": 43.17055130004883
+      },
+      "gpu_energy_wh_observed": 7.925759105853241,
+      "phase_received_time_s": {
+        "conditioning": 0.5834364891052246,
+        "guider": 0.0013337135314941406,
+        "noise": 0.0014734268188476562,
+        "sampling_including_model_transfer": 68.23900270462036,
+        "audio_vae_decode": 0.2744784355163574,
+        "video_vae_decode": 4.985756874084473,
+        "create_video": 0.0020487308502197266,
+        "save_video": 2.9258084297180176
+      },
+      "phase_event_count": 8,
+      "phase_coverage_fraction": 0.9964591569495962,
+      "cached_node_count": 6,
+      "mean_audio_volume_db": -42.2,
+      "video": "videos/15_dog_ball.mp4"
+    },
+    {
+      "id": "16_hummingbird",
+      "title": "蜂鸟·花前悬停",
+      "category": "动物 / 微距 / 高速运动",
+      "reference": false,
+      "width": 864,
+      "height": 480,
+      "frames": 124,
+      "fps": 24,
+      "duration_s": 5.166688,
+      "steps": 20,
+      "seed": 2026110116,
+      "attempt": 1,
+      "server_start_ts": 1793506901.928,
+      "server_end_ts": 1793506978.827,
+      "server_start_jst": "2026-11-01T13:21:41.928000+09:00",
+      "server_execution_s": 76.8989999294281,
+      "client_and_validation_s": 79.72,
+      "effective_generated_fps": 1.6125047154553054,
+      "real_time_factor": 14.883615950765385,
+      "runner_observed_peak_gpu_mib": 37236,
+      "telemetry_samples": 38,
+      "telemetry_coverage_fraction": 0.9883608147700327,
+      "telemetry_gpu_util_percent": {
+        "min": 0.0,
+        "mean": 94.6842105263158,
+        "max": 100.0,
+        "p50": 100.0
+      },
+      "telemetry_gpu_memory_mib": {
+        "min": 35220.0,
+        "mean": 36908.84210526316,
+        "max": 37268.0,
+        "p50": 36956.0
+      },
+      "telemetry_gpu_power_w": {
+        "min": 78.94,
+        "mean": 381.4057894736842,
+        "max": 424.15,
+        "p50": 392.86
+      },
+      "telemetry_gpu_temperature_c": {
+        "min": 53.0,
+        "mean": 64.15789473684211,
+        "max": 66.0,
+        "p50": 65.0
+      },
+      "telemetry_cpu_percent": {
+        "min": 8.8,
+        "mean": 11.189473684210526,
+        "max": 20.6,
+        "p50": 9.5
+      },
+      "telemetry_system_memory_used_gib": {
+        "min": 43.094356536865234,
+        "mean": 43.14797782897949,
+        "max": 43.683170318603516,
+        "p50": 43.11891174316406
+      },
+      "telemetry_comfy_rss_gib": {
+        "min": 43.17060089111328,
+        "mean": 43.20025323566637,
+        "max": 43.74570846557617,
+        "p50": 43.17060089111328
+      },
+      "gpu_energy_wh_observed": 7.919420984246002,
+      "phase_received_time_s": {
+        "sampling_including_model_transfer": 68.13917207717896,
+        "audio_vae_decode": 0.2682361602783203,
+        "video_vae_decode": 5.003122806549072,
+        "create_video": 0.0017948150634765625,
+        "save_video": 2.5463204383850098
+      },
+      "phase_event_count": 5,
+      "phase_coverage_fraction": 0.9877715752761902,
+      "cached_node_count": 6,
+      "mean_audio_volume_db": -48.4,
+      "video": "videos/16_hummingbird.mp4"
+    },
+    {
+      "id": "17_sailboat",
+      "title": "帆船·迎风破浪",
+      "category": "物体 / 环境 / 水面",
+      "reference": false,
+      "width": 864,
+      "height": 480,
+      "frames": 124,
+      "fps": 24,
+      "duration_s": 5.166688,
+      "steps": 20,
+      "seed": 2026110117,
+      "attempt": 1,
+      "server_start_ts": 1793506981.65,
+      "server_end_ts": 1793507059.337,
+      "server_start_jst": "2026-11-01T13:23:01.650000+09:00",
+      "server_execution_s": 77.68699979782104,
+      "client_and_validation_s": 79.71,
+      "effective_generated_fps": 1.5961486519328545,
+      "real_time_factor": 15.036131424583997,
+      "runner_observed_peak_gpu_mib": 37236,
+      "telemetry_samples": 39,
+      "telemetry_coverage_fraction": 0.9947618375866745,
+      "telemetry_gpu_util_percent": {
+        "min": 0.0,
+        "mean": 93.38461538461539,
+        "max": 100.0,
+        "p50": 100.0
+      },
+      "telemetry_gpu_memory_mib": {
+        "min": 35636.0,
+        "mean": 36887.692307692305,
+        "max": 37268.0,
+        "p50": 36956.0
+      },
+      "telemetry_gpu_power_w": {
+        "min": 57.25,
+        "mean": 373.50820512820513,
+        "max": 420.34,
+        "p50": 396.45
+      },
+      "telemetry_gpu_temperature_c": {
+        "min": 49.0,
+        "mean": 64.07692307692308,
+        "max": 67.0,
+        "p50": 65.0
+      },
+      "telemetry_cpu_percent": {
+        "min": 8.9,
+        "mean": 11.825641025641026,
+        "max": 32.7,
+        "p50": 9.2
+      },
+      "telemetry_system_memory_used_gib": {
+        "min": 43.092472076416016,
+        "mean": 43.15910427386944,
+        "max": 43.69754409790039,
+        "p50": 43.115997314453125
+      },
+      "telemetry_comfy_rss_gib": {
+        "min": 43.17068862915039,
+        "mean": 43.21432573367388,
+        "max": 43.745784759521484,
+        "p50": 43.17068862915039
+      },
+      "gpu_energy_wh_observed": 7.96708856511083,
+      "phase_received_time_s": {
+        "conditioning": 0.7419440746307373,
+        "guider": 0.0014045238494873047,
+        "noise": 0.001543283462524414,
+        "sampling_including_model_transfer": 68.23658561706543,
+        "audio_vae_decode": 0.2696962356567383,
+        "video_vae_decode": 5.004459381103516,
+        "create_video": 0.0018012523651123047,
+        "save_video": 3.302602767944336
+      },
+      "phase_event_count": 8,
+      "phase_coverage_fraction": 0.9983657154726842,
+      "cached_node_count": 6,
+      "mean_audio_volume_db": -49.0,
+      "video": "videos/17_sailboat.mp4"
+    },
+    {
+      "id": "18_miniature_train",
+      "title": "模型火车·雪夜小镇",
+      "category": "物体 / 微缩场景 / 光影",
+      "reference": false,
+      "width": 864,
+      "height": 480,
+      "frames": 124,
+      "fps": 24,
+      "duration_s": 5.166688,
+      "steps": 20,
+      "seed": 2026110118,
+      "attempt": 1,
+      "server_start_ts": 1793507061.373,
+      "server_end_ts": 1793507138.926,
+      "server_start_jst": "2026-11-01T13:24:21.373000+09:00",
+      "server_execution_s": 77.5530002117157,
+      "client_and_validation_s": 79.66,
+      "effective_generated_fps": 1.598906549862499,
+      "real_time_factor": 15.01019612790935,
+      "runner_observed_peak_gpu_mib": 37236,
+      "telemetry_samples": 38,
+      "telemetry_coverage_fraction": 0.9800272170333884,
+      "telemetry_gpu_util_percent": {
+        "min": 0.0,
+        "mean": 96.3157894736842,
+        "max": 100.0,
+        "p50": 100.0
+      },
+      "telemetry_gpu_memory_mib": {
+        "min": 36284.0,
+        "mean": 36937.47368421053,
+        "max": 37268.0,
+        "p50": 36956.0
+      },
+      "telemetry_gpu_power_w": {
+        "min": 77.52,
+        "mean": 377.33263157894737,
+        "max": 440.87,
+        "p50": 395.145
+      },
+      "telemetry_gpu_temperature_c": {
+        "min": 51.0,
+        "mean": 64.44736842105263,
+        "max": 67.0,
+        "p50": 65.0
+      },
+      "telemetry_cpu_percent": {
+        "min": 8.8,
+        "mean": 11.336842105263157,
+        "max": 33.0,
+        "p50": 9.149999999999999
+      },
+      "telemetry_system_memory_used_gib": {
+        "min": 43.08590316772461,
+        "mean": 43.148072594090515,
+        "max": 43.68014144897461,
+        "p50": 43.11497116088867
+      },
+      "telemetry_comfy_rss_gib": {
+        "min": 43.17075729370117,
+        "mean": 43.20455601340846,
+        "max": 43.745853424072266,
+        "p50": 43.17075729370117
+      },
+      "gpu_energy_wh_observed": 7.8346965773698365,
+      "phase_received_time_s": {
+        "sampling_including_model_transfer": 68.17854452133179,
+        "audio_vae_decode": 0.282548189163208,
+        "video_vae_decode": 5.021381616592407,
+        "create_video": 0.0022270679473876953,
+        "save_video": 3.15734601020813
+      },
+      "phase_event_count": 5,
+      "phase_coverage_fraction": 0.9882538031541537,
+      "cached_node_count": 6,
+      "mean_audio_volume_db": -25.1,
+      "video": "videos/18_miniature_train.mp4"
+    },
+    {
+      "id": "19_newton_cradle",
+      "title": "牛顿摆·碰撞传递",
+      "category": "物体 / 刚体物理",
+      "reference": false,
+      "width": 864,
+      "height": 480,
+      "frames": 124,
+      "fps": 24,
+      "duration_s": 5.166688,
+      "steps": 20,
+      "seed": 2026110119,
+      "attempt": 1,
+      "server_start_ts": 1793507141.041,
+      "server_end_ts": 1793507217.586,
+      "server_start_jst": "2026-11-01T13:25:41.041000+09:00",
+      "server_execution_s": 76.54500007629395,
+      "client_and_validation_s": 79.6,
+      "effective_generated_fps": 1.6199621121746253,
+      "real_time_factor": 14.815100133062796,
+      "runner_observed_peak_gpu_mib": 37236,
+      "telemetry_samples": 39,
+      "telemetry_coverage_fraction": 0.9999961314798491,
+      "telemetry_gpu_util_percent": {
+        "min": 0.0,
+        "mean": 94.35897435897436,
+        "max": 100.0,
+        "p50": 100.0
+      },
+      "telemetry_gpu_memory_mib": {
+        "min": 36348.0,
+        "mean": 36927.89743589744,
+        "max": 37268.0,
+        "p50": 36956.0
+      },
+      "telemetry_gpu_power_w": {
+        "min": 56.38,
+        "mean": 377.7769230769231,
+        "max": 423.88,
+        "p50": 393.24
+      },
+      "telemetry_gpu_temperature_c": {
+        "min": 46.0,
+        "mean": 64.07692307692308,
+        "max": 67.0,
+        "p50": 65.0
+      },
+      "telemetry_cpu_percent": {
+        "min": 8.8,
+        "mean": 11.669230769230769,
+        "max": 32.2,
+        "p50": 9.2
+      },
+      "telemetry_system_memory_used_gib": {
+        "min": 43.079227447509766,
+        "mean": 43.15115278195112,
+        "max": 43.67546081542969,
+        "p50": 43.10628128051758
+      },
+      "telemetry_comfy_rss_gib": {
+        "min": 43.17082595825195,
+        "mean": 43.21849783872947,
+        "max": 43.74595642089844,
+        "p50": 43.17082595825195
+      },
+      "gpu_energy_wh_observed": 8.148414282648101,
+      "phase_received_time_s": {
+        "conditioning": 0.0014388561248779297,
+        "guider": 0.0016508102416992188,
+        "noise": 0.0017576217651367188,
+        "sampling_including_model_transfer": 68.25355672836304,
+        "audio_vae_decode": 0.2697255611419678,
+        "video_vae_decode": 4.9895172119140625,
+        "create_video": 0.0017230510711669922,
+        "save_video": 2.1725635528564453
+      },
+      "phase_event_count": 8,
+      "phase_coverage_fraction": 0.9888553572151638,
+      "cached_node_count": 6,
+      "mean_audio_volume_db": -43.4,
+      "video": "videos/19_newton_cradle.mp4"
+    },
+    {
+      "id": "20_rain_car",
+      "title": "霓虹雨夜·汽车掠过",
+      "category": "物体 / 城市 / 反射",
+      "reference": false,
+      "width": 864,
+      "height": 480,
+      "frames": 124,
+      "fps": 24,
+      "duration_s": 5.166688,
+      "steps": 20,
+      "seed": 2026110120,
+      "attempt": 1,
+      "server_start_ts": 1793507220.647,
+      "server_end_ts": 1793507297.585,
+      "server_start_jst": "2026-11-01T13:27:00.647000+09:00",
+      "server_execution_s": 76.93799996376038,
+      "client_and_validation_s": 79.71,
+      "effective_generated_fps": 1.6116873334166075,
+      "real_time_factor": 14.891164313339683,
+      "runner_observed_peak_gpu_mib": 37236,
+      "telemetry_samples": 39,
+      "telemetry_coverage_fraction": 0.9999965633860466,
+      "telemetry_gpu_util_percent": {
+        "min": 0.0,
+        "mean": 94.0,
+        "max": 100.0,
+        "p50": 100.0
+      },
+      "telemetry_gpu_memory_mib": {
+        "min": 36372.0,
+        "mean": 36918.05128205128,
+        "max": 37236.0,
+        "p50": 36956.0
+      },
+      "telemetry_gpu_power_w": {
+        "min": 57.8,
+        "mean": 379.0192307692308,
+        "max": 449.91,
+        "p50": 394.03
+      },
+      "telemetry_gpu_temperature_c": {
+        "min": 50.0,
+        "mean": 64.12820512820512,
+        "max": 67.0,
+        "p50": 65.0
+      },
+      "telemetry_cpu_percent": {
+        "min": 8.8,
+        "mean": 11.974358974358974,
+        "max": 35.3,
+        "p50": 9.1
+      },
+      "telemetry_system_memory_used_gib": {
+        "min": 43.083168029785156,
+        "mean": 43.156292157295425,
+        "max": 43.693782806396484,
+        "p50": 43.10418701171875
+      },
+      "telemetry_comfy_rss_gib": {
+        "min": 43.170928955078125,
+        "mean": 43.225255526029144,
+        "max": 43.74601745605469,
+        "p50": 43.170928955078125
+      },
+      "gpu_energy_wh_observed": 8.10437888008025,
+      "phase_received_time_s": {
+        "sampling_including_model_transfer": 68.22192287445068,
+        "audio_vae_decode": 0.26689648628234863,
+        "video_vae_decode": 5.00934624671936,
+        "create_video": 0.002525806427001953,
+        "save_video": 2.5476016998291016
+      },
+      "phase_event_count": 5,
+      "phase_coverage_fraction": 0.9884360543493338,
+      "cached_node_count": 6,
+      "mean_audio_volume_db": -39.1,
+      "video": "videos/20_rain_car.mp4"
+    }
+  ]
+}

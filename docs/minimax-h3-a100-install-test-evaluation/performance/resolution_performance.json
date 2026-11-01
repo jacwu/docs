@@ -1,0 +1,57 @@
+{
+  "scope": "One individual generation per resolution; no repeated-run mean.",
+  "resource_window": "Samples during server execution; target interval 2 seconds.",
+  "frames": 124,
+  "fps": 24,
+  "steps": 20,
+  "rows": [
+    {
+      "width": 512,
+      "height": 288,
+      "successful_jobs": 1,
+      "execution_s": 21.88100004196167,
+      "cpu_system_percent_mean": 9.536363636363637,
+      "gpu_util_percent_mean": 89.81818181818181,
+      "gpu_power_w_mean": 351.5527272727273,
+      "gpu_peak_gib": 36.26953125,
+      "ram_peak_gib": 43.63092041015625,
+      "resource_samples": 11
+    },
+    {
+      "width": 864,
+      "height": 480,
+      "successful_jobs": 1,
+      "execution_s": 76.6930000782013,
+      "cpu_system_percent_mean": 11.125641025641025,
+      "gpu_util_percent_mean": 94.74358974358974,
+      "gpu_power_w_mean": 373.87666666666667,
+      "gpu_peak_gib": 36.39453125,
+      "ram_peak_gib": 43.642269134521484,
+      "resource_samples": 39
+    },
+    {
+      "width": 1280,
+      "height": 736,
+      "successful_jobs": 1,
+      "execution_s": 258.3989999294281,
+      "cpu_system_percent_mean": 10.6984496124031,
+      "gpu_util_percent_mean": 97.62015503875969,
+      "gpu_power_w_mean": 389.255503875969,
+      "gpu_peak_gib": 36.11328125,
+      "ram_peak_gib": 44.497840881347656,
+      "resource_samples": 129
+    },
+    {
+      "width": 1920,
+      "height": 1088,
+      "successful_jobs": 1,
+      "execution_s": 1013.1289999485016,
+      "cpu_system_percent_mean": 10.540039447731756,
+      "gpu_util_percent_mean": 98.52071005917159,
+      "gpu_power_w_mean": 391.1781262327416,
+      "gpu_peak_gib": 36.13671875,
+      "ram_peak_gib": 46.25409698486328,
+      "resource_samples": 507
+    }
+  ]
+}

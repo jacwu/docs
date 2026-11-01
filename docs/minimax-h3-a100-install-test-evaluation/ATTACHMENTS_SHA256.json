@@ -1,0 +1,420 @@
+{
+  "source_project": "/Users/wu/repo/test/minimaxh3",
+  "scope": "Evaluation figures, metrics, source code and the unchanged clean notebook; no output videos, individual generated frames, reference images or model caches.",
+  "files": [
+    {
+      "file": "minimaxh3_clean.ipynb",
+      "bytes": 14421,
+      "sha256": "2e5abcacd03568d5bfb1b146a3dc87574c0ddd3586313772fae37e373a9c9753",
+      "source_sha256": "2e5abcacd03568d5bfb1b146a3dc87574c0ddd3586313772fae37e373a9c9753"
+    },
+    {
+      "file": "evaluation/sheets/09_astronaut_greenhouse.jpg",
+      "bytes": 993470,
+      "sha256": "5ce49791f3ed93cc085d5fddd665adc2854f9ecf0c3ad7940e27bfcfa80f5f95",
+      "source_sha256": "5ce49791f3ed93cc085d5fddd665adc2854f9ecf0c3ad7940e27bfcfa80f5f95"
+    },
+    {
+      "file": "evaluation/sheets/19_newton_cradle.jpg",
+      "bytes": 477027,
+      "sha256": "70f23c0fb6fe48e93e601dea4412e7380e9da4f70bc8b7c3e13126d301906485",
+      "source_sha256": "70f23c0fb6fe48e93e601dea4412e7380e9da4f70bc8b7c3e13126d301906485"
+    },
+    {
+      "file": "evaluation/sheets/17_sailboat.jpg",
+      "bytes": 570536,
+      "sha256": "480983a07108a01f54e8451ca3cc92cf88b3c74b8d620b2949ae15b561c01330",
+      "source_sha256": "480983a07108a01f54e8451ca3cc92cf88b3c74b8d620b2949ae15b561c01330"
+    },
+    {
+      "file": "evaluation/sheets/15_dog_ball.jpg",
+      "bytes": 729375,
+      "sha256": "a50f4c458a6b199d61770d98bd4c78b696fded03967b46f9af1105d7ac24240e",
+      "source_sha256": "a50f4c458a6b199d61770d98bd4c78b696fded03967b46f9af1105d7ac24240e"
+    },
+    {
+      "file": "evaluation/sheets/01_reference_host.jpg",
+      "bytes": 702045,
+      "sha256": "6b04765479afd2f9f181725a632e9ac5f447ea337b38a1eedf0752843482660b",
+      "source_sha256": "6b04765479afd2f9f181725a632e9ac5f447ea337b38a1eedf0752843482660b"
+    },
+    {
+      "file": "evaluation/sheets/16_hummingbird.jpg",
+      "bytes": 605513,
+      "sha256": "e29d01e810529bb21a94fb3f36efd88156da80a828f41e0da4753a5e7a6ef875",
+      "source_sha256": "e29d01e810529bb21a94fb3f36efd88156da80a828f41e0da4753a5e7a6ef875"
+    },
+    {
+      "file": "evaluation/sheets/10_librarian_robot.jpg",
+      "bytes": 772260,
+      "sha256": "81177f2d32c852e065be9ce5ab9402d89edaa0493c7983162f77f73037b03f95",
+      "source_sha256": "81177f2d32c852e065be9ce5ab9402d89edaa0493c7983162f77f73037b03f95"
+    },
+    {
+      "file": "evaluation/sheets/08_rain_umbrella.jpg",
+      "bytes": 584537,
+      "sha256": "29372b0cf372969df5c201de114530719141908c7c8347e5a3df6db7e5eebc2e",
+      "source_sha256": "29372b0cf372969df5c201de114530719141908c7c8347e5a3df6db7e5eebc2e"
+    },
+    {
+      "file": "evaluation/sheets/03_violinist.jpg",
+      "bytes": 574061,
+      "sha256": "9ca386fe7c26f0976f39503662e3627399a2a6ea36e02137bb7fe97670ad7461",
+      "source_sha256": "9ca386fe7c26f0976f39503662e3627399a2a6ea36e02137bb7fe97670ad7461"
+    },
+    {
+      "file": "evaluation/sheets/04_potter.jpg",
+      "bytes": 614269,
+      "sha256": "abf46bcf70131869271a9eac40839efae77921e38f0cf27b4145fbd956f72c68",
+      "source_sha256": "abf46bcf70131869271a9eac40839efae77921e38f0cf27b4145fbd956f72c68"
+    },
+    {
+      "file": "evaluation/sheets/14_robot_towel.jpg",
+      "bytes": 597415,
+      "sha256": "8417abc47c95e2c4043a31ddb022e44828e7b7385c6b2cda4d914b49a0019b1d",
+      "source_sha256": "8417abc47c95e2c4043a31ddb022e44828e7b7385c6b2cda4d914b49a0019b1d"
+    },
+    {
+      "file": "evaluation/sheets/07_watchmaker.jpg",
+      "bytes": 603343,
+      "sha256": "fa2ef93ee3819c527a9686dd3e613df44fd67d2597a5c4d7ff60fc6b4f7a7560",
+      "source_sha256": "fa2ef93ee3819c527a9686dd3e613df44fd67d2597a5c4d7ff60fc6b4f7a7560"
+    },
+    {
+      "file": "evaluation/sheets/06_chef_egg.jpg",
+      "bytes": 591950,
+      "sha256": "9d309142ddd1eefdf9877d622f0e081f3e8420d13d4f3147efc8472695ae4a59",
+      "source_sha256": "9d309142ddd1eefdf9877d622f0e081f3e8420d13d4f3147efc8472695ae4a59"
+    },
+    {
+      "file": "evaluation/sheets/00_baseline_tea.jpg",
+      "bytes": 645877,
+      "sha256": "6344bf132e6ea18366ea8bba6e3e7f9ba3a19a71c3454e9585a2eb23c84a2c9f",
+      "source_sha256": "6344bf132e6ea18366ea8bba6e3e7f9ba3a19a71c3454e9585a2eb23c84a2c9f"
+    },
+    {
+      "file": "evaluation/sheets/18_miniature_train.jpg",
+      "bytes": 675033,
+      "sha256": "4597e1af14f2e8c195ece8b3f7936a3208a125ed541c2d44e10549e8cc360a43",
+      "source_sha256": "4597e1af14f2e8c195ece8b3f7936a3208a125ed541c2d44e10549e8cc360a43"
+    },
+    {
+      "file": "evaluation/sheets/02_barista_latte.jpg",
+      "bytes": 727281,
+      "sha256": "5350b01e8ee2491841c90b985d9303831c6629c2684af449343fd66d497fe4ae",
+      "source_sha256": "5350b01e8ee2491841c90b985d9303831c6629c2684af449343fd66d497fe4ae"
+    },
+    {
+      "file": "evaluation/sheets/11_juice_ice.jpg",
+      "bytes": 416864,
+      "sha256": "8466ec93a75a5c64e915b5d9565cb207c0892ef3f37c307f904fb6c030e36745",
+      "source_sha256": "8466ec93a75a5c64e915b5d9565cb207c0892ef3f37c307f904fb6c030e36745"
+    },
+    {
+      "file": "evaluation/sheets/05_dancer.jpg",
+      "bytes": 488991,
+      "sha256": "62661e18ec5e72315b76d3a9157863f2a7271dfcd7fa85163687229abf0bd3dc",
+      "source_sha256": "62661e18ec5e72315b76d3a9157863f2a7271dfcd7fa85163687229abf0bd3dc"
+    },
+    {
+      "file": "evaluation/sheets/20_rain_car.jpg",
+      "bytes": 692190,
+      "sha256": "110469e9fb427293e9e8b55ce54c56c7059c40477f35efa373a7b8625fd311ac",
+      "source_sha256": "110469e9fb427293e9e8b55ce54c56c7059c40477f35efa373a7b8625fd311ac"
+    },
+    {
+      "file": "evaluation/sheets/12_mechanical_gears.jpg",
+      "bytes": 844462,
+      "sha256": "510258fc7efdd24dba4f9d53ee5d9542d7e105dff485c6392311ecd86e5b6249",
+      "source_sha256": "510258fc7efdd24dba4f9d53ee5d9542d7e105dff485c6392311ecd86e5b6249"
+    },
+    {
+      "file": "evaluation/sheets/13_origami_crane.jpg",
+      "bytes": 465189,
+      "sha256": "8ba45fd437793e09bf26278a67171f6736eb6116c6013977c591407f5e1695fb",
+      "source_sha256": "8ba45fd437793e09bf26278a67171f6736eb6116c6013977c591407f5e1695fb"
+    },
+    {
+      "file": "evaluation/evaluation_overview.png",
+      "bytes": 127459,
+      "sha256": "d357de566962efbf0b617e4db83d420c7144a8d34d0d8ed889847d0960ab787a",
+      "source_sha256": "d357de566962efbf0b617e4db83d420c7144a8d34d0d8ed889847d0960ab787a"
+    },
+    {
+      "file": "evaluation/reference_audio_timeline.png",
+      "bytes": 79983,
+      "sha256": "69f6e6eb909c674052a2bee0db9b6ea75ee1aa6ad363c01e475fb4be8c2355f8",
+      "source_sha256": "69f6e6eb909c674052a2bee0db9b6ea75ee1aa6ad363c01e475fb4be8c2355f8"
+    },
+    {
+      "file": "evaluation/evaluation_results.json",
+      "bytes": 94412,
+      "sha256": "e5f287f2a2ef97935509df3d8e6cadb8b1e0cb1ab2cae298cbb10746dc72f9b5",
+      "source_sha256": "e5f287f2a2ef97935509df3d8e6cadb8b1e0cb1ab2cae298cbb10746dc72f9b5"
+    },
+    {
+      "file": "evaluation/evaluation_results.csv",
+      "bytes": 8280,
+      "sha256": "1c839967a7a99208d70758c6a14634ca5bb01b5d2b9531217a1f15949f6d2902",
+      "source_sha256": "1c839967a7a99208d70758c6a14634ca5bb01b5d2b9531217a1f15949f6d2902"
+    },
+    {
+      "file": "evaluation/reviews.json",
+      "bytes": 52244,
+      "sha256": "557c1f7f50623098a76af462e2aa31e01c9cb2280c75a2c0afb57e3a40b9d11b",
+      "source_sha256": "557c1f7f50623098a76af462e2aa31e01c9cb2280c75a2c0afb57e3a40b9d11b"
+    },
+    {
+      "file": "evaluation/protocol.json",
+      "bytes": 2833,
+      "sha256": "18307e7d309e02ecfb6ae423d32c35e583f7446d06e29aa1fd738e07f07dff87",
+      "source_sha256": "18307e7d309e02ecfb6ae423d32c35e583f7446d06e29aa1fd738e07f07dff87"
+    },
+    {
+      "file": "evaluation/reference_asr.json",
+      "bytes": 3704,
+      "sha256": "97b3b9fbd32a618c378289e6c19cb3359d32acdadb8e33a31215c6d166d62063",
+      "source_sha256": "97b3b9fbd32a618c378289e6c19cb3359d32acdadb8e33a31215c6d166d62063"
+    },
+    {
+      "file": "evaluation/asr_environment.json",
+      "bytes": 1011,
+      "sha256": "b7e070c25ed45ad1608e8a553ccbdd00123520f90d67129ae5ea95cbc38eb2c3",
+      "source_sha256": "b7e070c25ed45ad1608e8a553ccbdd00123520f90d67129ae5ea95cbc38eb2c3"
+    },
+    {
+      "file": "evaluation/media_metrics.json",
+      "bytes": 33448,
+      "sha256": "951b1ef0bc4e68a219bd00e7973076040f37eba4462ef4b4f672d4fa9db22cc7",
+      "source_sha256": "951b1ef0bc4e68a219bd00e7973076040f37eba4462ef4b4f672d4fa9db22cc7"
+    },
+    {
+      "file": "evaluation/sources.json",
+      "bytes": 1548,
+      "sha256": "75777211e349e281dd6bdfeea9622b86bd3269a271c8ef3f5941461616bac959",
+      "source_sha256": "75777211e349e281dd6bdfeea9622b86bd3269a271c8ef3f5941461616bac959"
+    },
+    {
+      "file": "evaluation/analyze_media.py",
+      "bytes": 7072,
+      "sha256": "db865eee59a232f921088a014067f495430c9617c5a2070cae8a8302bb8412a0",
+      "source_sha256": "db865eee59a232f921088a014067f495430c9617c5a2070cae8a8302bb8412a0"
+    },
+    {
+      "file": "evaluation/transcribe_reference.py",
+      "bytes": 1625,
+      "sha256": "533c62597561588e5168437e285a22f4f4a7b971f6286b3421b41bcc17fdd423",
+      "source_sha256": "533c62597561588e5168437e285a22f4f4a7b971f6286b3421b41bcc17fdd423"
+    },
+    {
+      "file": "evaluation/author_reviews.py",
+      "bytes": 23810,
+      "sha256": "1f53ecf652279da1e05fa0a5c64d217e94048eebadc53736a96c0642ef96bc57",
+      "source_sha256": "1f53ecf652279da1e05fa0a5c64d217e94048eebadc53736a96c0642ef96bc57"
+    },
+    {
+      "file": "evaluation/build_report.py",
+      "bytes": 22417,
+      "sha256": "8ae559511249649d8a0fcb8dd31fbecad29634cc97f1477b92632bf3e48d5c17",
+      "source_sha256": "8ae559511249649d8a0fcb8dd31fbecad29634cc97f1477b92632bf3e48d5c17"
+    },
+    {
+      "file": "batch20/scenes.json",
+      "bytes": 18390,
+      "sha256": "91930da7d77749170e82032e7fc215def1f3a627de91dfd5ec68b06a63eb70ad",
+      "source_sha256": "91930da7d77749170e82032e7fc215def1f3a627de91dfd5ec68b06a63eb70ad"
+    },
+    {
+      "file": "batch20/results.json",
+      "bytes": 156893,
+      "sha256": "45293630e5d2a0c79d85593fd959742b15eae23b6d2c8f37329e64a30aa5a3aa",
+      "source_sha256": "45293630e5d2a0c79d85593fd959742b15eae23b6d2c8f37329e64a30aa5a3aa"
+    },
+    {
+      "file": "batch20/performance/performance_summary.json",
+      "bytes": 79481,
+      "sha256": "3818b6386de0fdb7e3115fb858aa81246a970264bedcf7eb4cd37c4afe53941d",
+      "source_sha256": "3818b6386de0fdb7e3115fb858aa81246a970264bedcf7eb4cd37c4afe53941d"
+    },
+    {
+      "file": "batch20/performance/latency_chart.png",
+      "bytes": 46661,
+      "sha256": "a4a915db4f63eecc4546044bdb4fc28368f44569db20e753830fe43e1cc197dd",
+      "source_sha256": "a4a915db4f63eecc4546044bdb4fc28368f44569db20e753830fe43e1cc197dd"
+    },
+    {
+      "file": "batch20/performance/resource_timelines.png",
+      "bytes": 497608,
+      "sha256": "67b406e2877098329ea8c98973e1df3b2b96ce13bdf3a3c7f4f454c53d5e402b",
+      "source_sha256": "67b406e2877098329ea8c98973e1df3b2b96ce13bdf3a3c7f4f454c53d5e402b"
+    },
+    {
+      "file": "resolution_concurrency/resolution_summary.json",
+      "bytes": 115371,
+      "sha256": "b787ff66201704d746ebac750fa6e44848ce72b3cd6121002a57fac61d867835",
+      "source_sha256": "b787ff66201704d746ebac750fa6e44848ce72b3cd6121002a57fac61d867835"
+    },
+    {
+      "file": "resolution_concurrency/round_metrics.csv",
+      "bytes": 23008,
+      "sha256": "7be0f3adbcd5eec9a87eb1b5d2ecfa12bec80d81bf167d983e18784e326557f0",
+      "source_sha256": "7be0f3adbcd5eec9a87eb1b5d2ecfa12bec80d81bf167d983e18784e326557f0"
+    },
+    {
+      "file": "resolution_concurrency/resolution_metrics.csv",
+      "bytes": 4418,
+      "sha256": "db2ab9740993d0cc9b040d0b11e3820bd55f3452e7787249c96b8f470dceb6d5",
+      "source_sha256": "db2ab9740993d0cc9b040d0b11e3820bd55f3452e7787249c96b8f470dceb6d5"
+    },
+    {
+      "file": "resolution_concurrency/resource_metrics.csv",
+      "bytes": 25357,
+      "sha256": "5b2d4a3143fe7c637ebf39299addb38621d9e5c4255b64ea64ab21690de93c80",
+      "source_sha256": "5b2d4a3143fe7c637ebf39299addb38621d9e5c4255b64ea64ab21690de93c80"
+    },
+    {
+      "file": "resolution_concurrency/job_metrics.csv",
+      "bytes": 8807,
+      "sha256": "0b68c8b061dee3fed169db6c5d639063733b280db426d6f53a52e0d81cbfd644",
+      "source_sha256": "0b68c8b061dee3fed169db6c5d639063733b280db426d6f53a52e0d81cbfd644"
+    },
+    {
+      "file": "resolution_concurrency/node_phases.csv",
+      "bytes": 14045,
+      "sha256": "930537b971d54877ecd89d584a6bb970b877102ea718e4dbef299eb47cf8bd54",
+      "source_sha256": "930537b971d54877ecd89d584a6bb970b877102ea718e4dbef299eb47cf8bd54"
+    },
+    {
+      "file": "resolution_concurrency/node_resources.csv",
+      "bytes": 13625,
+      "sha256": "91c36fdb49a558d6be3e73071a08848fcccb9e1d2d4ea1c6924c3051bd21f0a5",
+      "source_sha256": "91c36fdb49a558d6be3e73071a08848fcccb9e1d2d4ea1c6924c3051bd21f0a5"
+    },
+    {
+      "file": "resolution_concurrency/validation.json",
+      "bytes": 16188,
+      "sha256": "423c08dc142e6451cb52471932b745eed93ee5a6a62c0e8f0ca7037c7586dd92",
+      "source_sha256": "423c08dc142e6451cb52471932b745eed93ee5a6a62c0e8f0ca7037c7586dd92"
+    },
+    {
+      "file": "resolution_concurrency/config.json",
+      "bytes": 1527,
+      "sha256": "6af6ec660ffe4900778977f63277f3dc1e80777d19afd87e1bac13c1a5c72bab",
+      "source_sha256": "6af6ec660ffe4900778977f63277f3dc1e80777d19afd87e1bac13c1a5c72bab"
+    },
+    {
+      "file": "resolution_concurrency/node_schema.json",
+      "bytes": 2143,
+      "sha256": "fa3a6d572ac6f734917395e45b4d2124a018a8d07c5fd24e8a77712389a6bc45",
+      "source_sha256": "fa3a6d572ac6f734917395e45b4d2124a018a8d07c5fd24e8a77712389a6bc45"
+    },
+    {
+      "file": "resolution_concurrency/system_snapshot.json",
+      "bytes": 21447,
+      "sha256": "93516e5257151f9c583e2fe7022a2bcceaa7debdd3df86d64be99a5e0e0aa69f",
+      "source_sha256": "93516e5257151f9c583e2fe7022a2bcceaa7debdd3df86d64be99a5e0e0aa69f"
+    },
+    {
+      "file": "resolution_concurrency/resources.jsonl",
+      "bytes": 3281420,
+      "sha256": "01d54d169fe9c8a910ee139834202940b1503eebd5615787c40ebb4f5aceb9c3",
+      "source_sha256": "01d54d169fe9c8a910ee139834202940b1503eebd5615787c40ebb4f5aceb9c3"
+    },
+    {
+      "file": "resolution_concurrency/queue.jsonl",
+      "bytes": 3397274,
+      "sha256": "83bd7974a590339b2d8dbbb0210d4236253b5a93a4fcbe8e9943717778944197",
+      "source_sha256": "83bd7974a590339b2d8dbbb0210d4236253b5a93a4fcbe8e9943717778944197"
+    },
+    {
+      "file": "resolution_concurrency/resolution_test.py",
+      "bytes": 17617,
+      "sha256": "519f594697c1dff2c0825ede0b2c620581ba33691883c75b06c6da07280c0f88",
+      "source_sha256": "519f594697c1dff2c0825ede0b2c620581ba33691883c75b06c6da07280c0f88"
+    },
+    {
+      "file": "resolution_concurrency/analyze_resolution.py",
+      "bytes": 30449,
+      "sha256": "9a66b99b35d08ad08fe3cb9d79c686e011341197bc69656036c1d754502d3c7e",
+      "source_sha256": "9a66b99b35d08ad08fe3cb9d79c686e011341197bc69656036c1d754502d3c7e"
+    },
+    {
+      "file": "resolution_concurrency/validate_videos.py",
+      "bytes": 2397,
+      "sha256": "5ee659461b8bf89d823cc09ea094a4ac3d97b63c6a1fe7a3da22a1d88d38e004",
+      "source_sha256": "5ee659461b8bf89d823cc09ea094a4ac3d97b63c6a1fe7a3da22a1d88d38e004"
+    },
+    {
+      "file": "resolution_concurrency/resolution_comparison.png",
+      "bytes": 289196,
+      "sha256": "87ca8058a44d755eff27f09bcdb758d50181f7f8737ad4cd4aac4e699657a7cc",
+      "source_sha256": "87ca8058a44d755eff27f09bcdb758d50181f7f8737ad4cd4aac4e699657a7cc"
+    },
+    {
+      "file": "resolution_concurrency/resource_timeline.png",
+      "bytes": 277220,
+      "sha256": "d04be55188d07294a94d9501587ba970166f8739bc03e1f4630b1898ef4bee79",
+      "source_sha256": "d04be55188d07294a94d9501587ba970166f8739bc03e1f4630b1898ef4bee79"
+    },
+    {
+      "file": "resolution_concurrency/execution_timeline.png",
+      "bytes": 168173,
+      "sha256": "0b5745cd6828af566fb5f7d87fd91935cda6c2e97abfe84116160a6b1c4c7713",
+      "source_sha256": "0b5745cd6828af566fb5f7d87fd91935cda6c2e97abfe84116160a6b1c4c7713"
+    },
+    {
+      "file": "resolution_concurrency/node_phases.png",
+      "bytes": 51234,
+      "sha256": "dc7fdc34f729a25114f79ecb9d2fb59287e8dec37172b50689d869d8ea059383",
+      "source_sha256": "dc7fdc34f729a25114f79ecb9d2fb59287e8dec37172b50689d869d8ea059383"
+    },
+    {
+      "file": "installation/h3_setup.py",
+      "bytes": 1649,
+      "sha256": "fa1aaec852bee5d24ebe648001df738cfc9c97d1550f751ebf6c8e5044cf2642",
+      "source_sha256": "fa1aaec852bee5d24ebe648001df738cfc9c97d1550f751ebf6c8e5044cf2642"
+    },
+    {
+      "file": "installation/h3_download.py",
+      "bytes": 1927,
+      "sha256": "99f5ba15b9acd9d62e13b63ca0781af82bddeaef8ed0f2377886ce3a720bee78",
+      "source_sha256": "99f5ba15b9acd9d62e13b63ca0781af82bddeaef8ed0f2377886ce3a720bee78"
+    },
+    {
+      "file": "installation/h3_run_test.py",
+      "bytes": 6302,
+      "sha256": "4a4a7307b618585c948f63df2dbfae918af68d803ae9b475d75fd8e59e032239",
+      "source_sha256": "4a4a7307b618585c948f63df2dbfae918af68d803ae9b475d75fd8e59e032239"
+    },
+    {
+      "file": "installation/h3_workflow_api.json",
+      "bytes": 3075,
+      "sha256": "2affc645c9664b25a7ebbe12b1cc567d2589df5455b60d3e07600762a57a3f34",
+      "source_sha256": "2affc645c9664b25a7ebbe12b1cc567d2589df5455b60d3e07600762a57a3f34"
+    },
+    {
+      "file": "installation/h3_model_manifest.json",
+      "bytes": 985,
+      "sha256": "7d18c27d296172c7f5dbf138f7e5cd871a1c2961b2db201c4ec3a98dc9763181",
+      "source_sha256": "7d18c27d296172c7f5dbf138f7e5cd871a1c2961b2db201c4ec3a98dc9763181"
+    },
+    {
+      "file": "installation/h3_requirements_lock.txt",
+      "bytes": 14863,
+      "sha256": "8ab831c309c6c5cb986da5ff2c8ff231da5a5e9f3a964b291c454ffce86b0315",
+      "source_sha256": "8ab831c309c6c5cb986da5ff2c8ff231da5a5e9f3a964b291c454ffce86b0315"
+    },
+    {
+      "file": "installation/h3_comfy_revision.txt",
+      "bytes": 40,
+      "sha256": "5636eabd37a377872ca0cd640db8df060d01591916657dbd7ba4a6af3edc8c49",
+      "source_sha256": "5636eabd37a377872ca0cd640db8df060d01591916657dbd7ba4a6af3edc8c49"
+    },
+    {
+      "file": "installation/h3_test_metrics.json",
+      "bytes": 6450,
+      "sha256": "81098bf7c83ca1d4d500ea25d2421a11366d9a6275cf136e3e2974647db6efa1",
+      "source_sha256": "81098bf7c83ca1d4d500ea25d2421a11366d9a6275cf136e3e2974647db6efa1"
+    }
+  ]
+}

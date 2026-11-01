@@ -1,0 +1,29 @@
+{
+  "packages": {
+    "faster-whisper": "1.2.1",
+    "ctranslate2": "4.8.4",
+    "av": "15.1.0",
+    "tokenizers": "0.23.3",
+    "huggingface-hub": "2.4.0",
+    "onnxruntime": "1.31.1"
+  },
+  "models": [
+    {
+      "repository": "Systran/faster-whisper-base",
+      "revision": "ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66",
+      "model_bytes": 145217532,
+      "model_sha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "matches_official_cache_metadata": true
+    },
+    {
+      "repository": "Systran/faster-whisper-small",
+      "revision": "536b0662742c02347bc0e980a01041f333bce120",
+      "model_bytes": 483546902,
+      "model_sha256": "3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671",
+      "matches_official_cache_metadata": true
+    }
+  ],
+  "source": "https://github.com/SYSTRAN/faster-whisper",
+  "media_uploaded_to_external_service": false,
+  "note": "Initial unpinned PyAV was incompatible (metadata_errors argument). Successful run pinned av<16."
+}

@@ -1,0 +1,2018 @@
+[
+  {
+    "id": "00_baseline_tea",
+    "scores_1_to_5": {
+      "image_quality": 5,
+      "subject_geometry": 5,
+      "sampled_temporal_consistency": 4,
+      "physical_plausibility": 4,
+      "visual_prompt_adherence": 4
+    },
+    "visual_disposition": "visual_candidate",
+    "summary": "杯体与茶壶稳定，茶流和液位变化连贯；原生音频很轻，仍需音效与同步复核。",
+    "evidence": [
+      {
+        "frames": [
+          0,
+          8,
+          24,
+          64,
+          123
+        ],
+        "times_s": [
+          0.0,
+          0.333,
+          1.0,
+          2.667,
+          5.125
+        ],
+        "text": "空杯开始，0.33秒后出现连续茶流，随后液位上升；壶嘴、杯把和背景保持。",
+        "kind": "observation",
+        "severity": "minor"
+      },
+      {
+        "frames": [
+          96,
+          123
+        ],
+        "times_s": [
+          4.0,
+          5.125
+        ],
+        "text": "末段仍持续倒茶，没有独立的收壶/杯壶碰撞画面；不能据此认定结尾陶瓷声同步。",
+        "kind": "limitation",
+        "severity": "minor"
+      }
+    ],
+    "checks": [
+      {
+        "requirement": "白茶壶向玻璃杯连续倒茶",
+        "status": "pass",
+        "evidence_indices": [
+          0
+        ],
+        "critical": true,
+        "modality": "visual"
+      },
+      {
+        "requirement": "茶流连接壶嘴且杯内液位上升",
+        "status": "pass",
+        "evidence_indices": [
+          0
+        ],
+        "critical": true,
+        "modality": "visual"
+      },
+      {
+        "requirement": "温暖窗光与浅景深",
+        "status": "pass",
+        "evidence_indices": [
+          0
+        ],
+        "critical": false,
+        "modality": "visual"
+      },
+      {
+        "requirement": "倒茶声及结尾陶瓷声的语义与同步",
+        "status": "unknown",
+        "evidence_indices": [
+          1
+        ],
+        "critical": false,
+        "modality": "audio_visual"
+      }
+    ],
+    "next_action": "可作为画面基准；保留原音备份，试听后再决定增益或重做倒茶音效。",
+    "confidence": "medium",
+    "review_type": "agent_visual_review_of_timestamped_frames",
+    "audio_semantics_status": "not_auditioned",
+    "av_sync_status": "not_measured",
+    "full_delivery_accepted": false
+  },
+  {
+    "id": "01_reference_host",
+    "scores_1_to_5": {
+      "image_quality": 4,
+      "subject_geometry": 4,
+      "sampled_temporal_consistency": 4,
+      "physical_plausibility": 4,
+      "visual_prompt_adherence": 4
+    },
+    "visual_disposition": "visual_candidate",
+    "summary": "参考人物的发型、服装、房间和可见面部特征保持；双模型ASR均识别出指定中文，但口型同步尚未验证。",
+    "evidence": [
+      {
+        "frames": [
+          0,
+          24,
+          48,
+          88,
+          123
+        ],
+        "times_s": [
+          0.0,
+          1.0,
+          2.0,
+          3.667,
+          5.125
+        ],
+        "text": "全片抽样保持同一外观与白色上衣、室内背景；表情有变化，结尾闭口微笑。",
+        "kind": "observation",
+        "severity": "minor"
+      },
+      {
+        "frames": [
+          44,
+          56,
+          96,
+          123
+        ],
+        "times_s": [
+          1.833,
+          2.333,
+          4.0,
+          5.125
+        ],
+        "text": "可见眨眼和嘴形变化；这些静帧不能判断音素级同步。",
+        "kind": "limitation",
+        "severity": "minor"
+      },
+      {
+        "frames": [
+          0,
+          123
+        ],
+        "times_s": [
+          0.0,
+          5.125
+        ],
+        "text": "base与small的无台词提示ASR均识别“大家好，欢迎来到我的频道”，去标点后字符匹配。",
+        "kind": "asr",
+        "severity": "minor"
+      }
+    ],
+    "checks": [
+      {
+        "requirement": "保留首帧人物外观、衣服与房间",
+        "status": "pass",
+        "evidence_indices": [
+          0
+        ],
+        "critical": true,
+        "modality": "visual"
+      },
+      {
+        "requirement": "微笑、眨眼和自然闭口结尾",
+        "status": "pass",
+        "evidence_indices": [
+          0,
+          1
+        ],
+        "critical": false,
+        "modality": "visual"
+      },
+      {
+        "requirement": "指定中文只说一次",
+        "status": "pass_asr",
+        "evidence_indices": [
+          2
+        ],
+        "critical": true,
+        "modality": "audio"
+      },
+      {
+        "requirement": "逐音素口型跟随中文",
+        "status": "unknown",
+        "evidence_indices": [
+          1
+        ],
+        "critical": true,
+        "modality": "audio_visual"
+      }
+    ],
+    "next_action": "优先做人声与口型同步验收；ASR确认文本不代表声音自然度、声线或口型已合格。",
+    "confidence": "medium",
+    "review_type": "agent_visual_review_of_timestamped_frames",
+    "audio_semantics_status": "not_auditioned",
+    "av_sync_status": "not_measured",
+    "full_delivery_accepted": false
+  },
+  {
+    "id": "02_barista_latte",
+    "scores_1_to_5": {
+      "image_quality": 5,
+      "subject_geometry": 4,
+      "sampled_temporal_consistency": 4,
+      "physical_plausibility": 4,
+      "visual_prompt_adherence": 4
+    },
+    "visual_disposition": "visual_candidate",
+    "summary": "倒奶和收壶过程连贯，末帧可辨认倾斜的心形拉花；杯身出现额外标记。",
+    "evidence": [
+      {
+        "frames": [
+          8,
+          32,
+          72,
+          112,
+          123
+        ],
+        "times_s": [
+          0.333,
+          1.333,
+          3.0,
+          4.667,
+          5.125
+        ],
+        "text": "奶流持续进入杯中，约4.8秒后收壶；末帧原尺寸检查能看到双叶瓣与尖端的心形装饰。",
+        "kind": "observation",
+        "severity": "minor"
+      },
+      {
+        "frames": [
+          0,
+          123
+        ],
+        "times_s": [
+          0.0,
+          5.125
+        ],
+        "text": "杯身存在文字/徽记样标记，违背无标记要求；不把它识别成具体品牌。",
+        "kind": "defect",
+        "severity": "minor"
+      }
+    ],
+    "checks": [
+      {
+        "requirement": "双手稳定持杯、奶流连贯",
+        "status": "pass",
+        "evidence_indices": [
+          0
+        ],
+        "critical": true,
+        "modality": "visual"
+      },
+      {
+        "requirement": "完成一个心形图案",
+        "status": "pass",
+        "evidence_indices": [
+          0
+        ],
+        "critical": true,
+        "modality": "visual"
+      },
+      {
+        "requirement": "无文字或标志",
+        "status": "fail",
+        "evidence_indices": [
+          1
+        ],
+        "critical": false,
+        "modality": "visual"
+      },
+      {
+        "requirement": "倒奶声与杯碰声准确同步",
+        "status": "unknown",
+        "evidence_indices": [],
+        "critical": false,
+        "modality": "audio_visual"
+      }
+    ],
+    "next_action": "画面可入候选；若必须无品牌，重生成纯色无字杯，或另做授权的局部修整。",
+    "confidence": "medium_high",
+    "review_type": "agent_visual_review_of_timestamped_frames",
+    "audio_semantics_status": "not_auditioned",
+    "av_sync_status": "not_measured",
+    "full_delivery_accepted": false
+  },
+  {
+    "id": "03_violinist",
+    "scores_1_to_5": {
+      "image_quality": 5,
+      "subject_geometry": 4,
+      "sampled_temporal_consistency": 4,
+      "physical_plausibility": 4,
+      "visual_prompt_adherence": 4
+    },
+    "visual_disposition": "visual_candidate",
+    "summary": "人物、琴身与服装稳定，拉弓往复可见；尚不能判断音符与弓向的准确对应。",
+    "evidence": [
+      {
+        "frames": [
+          0,
+          32,
+          64,
+          92,
+          123
+        ],
+        "times_s": [
+          0.0,
+          1.333,
+          2.667,
+          3.833,
+          5.125
+        ],
+        "text": "右手拉弓方向和位置随时间变化，左手始终位于琴颈；人物与乐器没有明显抽样形变。",
+        "kind": "observation",
+        "severity": "minor"
+      },
+      {
+        "frames": [
+          32,
+          64,
+          92
+        ],
+        "times_s": [
+          1.333,
+          2.667,
+          3.833
+        ],
+        "text": "指尖按弦和弓毛接触的精细位置在480p下不够清楚；未做逐音符音画测量。",
+        "kind": "limitation",
+        "severity": "minor"
+      }
+    ],
+    "checks": [
+      {
+        "requirement": "蓝衣成年小提琴手、双手可见",
+        "status": "pass",
+        "evidence_indices": [
+          0
+        ],
+        "critical": false,
+        "modality": "visual"
+      },
+      {
+        "requirement": "右手往复运弓",
+        "status": "pass",
+        "evidence_indices": [
+          0
+        ],
+        "critical": true,
+        "modality": "visual"
+      },
+      {
+        "requirement": "按弦与真实音符/弓向对应",
+        "status": "unknown",
+        "evidence_indices": [
+          1
+        ],
+        "critical": true,
+        "modality": "audio_visual"
+      }
+    ],
+    "next_action": "可展示人物与乐器的视觉效果；作为演奏视频前需由懂乐器者复核接触、换弓和声音。",
+    "confidence": "medium",
+    "review_type": "agent_visual_review_of_timestamped_frames",
+    "audio_semantics_status": "not_auditioned",
+    "av_sync_status": "not_measured",
+    "full_delivery_accepted": false
+  },
+  {
+    "id": "04_potter",
+    "scores_1_to_5": {
+      "image_quality": 5,
+      "subject_geometry": 4,
+      "sampled_temporal_consistency": 4,
+      "physical_plausibility": 4,
+      "visual_prompt_adherence": 3
+    },
+    "visual_disposition": "needs_revision",
+    "summary": "湿黏土和旋转转盘可信，手部接触连续；碗沿被明显抬高这一指定动作不充分。",
+    "evidence": [
+      {
+        "frames": [
+          0,
+          32,
+          64,
+          96,
+          123
+        ],
+        "times_s": [
+          0.0,
+          1.333,
+          2.667,
+          4.0,
+          5.125
+        ],
+        "text": "碗保持对称，轮盘纹理变化及湿手接触可见；碗沿高度在整段中变化很小。",
+        "kind": "observation",
+        "severity": "minor"
+      },
+      {
+        "frames": [
+          108,
+          123
+        ],
+        "times_s": [
+          4.5,
+          5.125
+        ],
+        "text": "上侧手末段移离，镜头更像修整既有碗而不是抬升碗沿。",
+        "kind": "defect",
+        "severity": "minor"
+      }
+    ],
+    "checks": [
+      {
+        "requirement": "单个对称湿黏土碗与旋转轮盘",
+        "status": "pass",
+        "evidence_indices": [
+          0
+        ],
+        "critical": true,
+        "modality": "visual"
+      },
+      {
+        "requirement": "双手抬高并抹平碗沿",
+        "status": "partial",
+        "evidence_indices": [
+          0,
+          1
+        ],
+        "critical": true,
+        "modality": "visual"
+      },
+      {
+        "requirement": "陶轮、湿泥与滴水声",
+        "status": "unknown",
+        "evidence_indices": [],
+        "critical": false,
+        "modality": "audio"
+      }
+    ],
+    "next_action": "简化为一个清楚动作：固定镜头，碗沿从较低位置升高约2厘米；不同时要求多种微动作。",
+    "confidence": "medium",
+    "review_type": "agent_visual_review_of_timestamped_frames",
+    "audio_semantics_status": "not_auditioned",
+    "av_sync_status": "not_measured",
+    "full_delivery_accepted": false
+  },
+  {
+    "id": "05_dancer",
+    "scores_1_to_5": {
+      "image_quality": 4,
+      "subject_geometry": 4,
+      "sampled_temporal_consistency": 4,
+      "physical_plausibility": 4,
+      "visual_prompt_adherence": 3
+    },
+    "visual_disposition": "needs_revision",
+    "summary": "换步、转身与结尾定格均存在；约3.3–4.5秒更接近完整转身，未严格停在半转位置。",
+    "evidence": [
+      {
+        "frames": [
+          0,
+          24,
+          48,
+          72
+        ],
+        "times_s": [
+          0.0,
+          1.0,
+          2.0,
+          3.0
+        ],
+        "text": "两脚与红衣主体保持，换步和抬臂可见；不是只有静态站姿。",
+        "kind": "observation",
+        "severity": "minor"
+      },
+      {
+        "frames": [
+          80,
+          92,
+          96,
+          104,
+          108,
+          123
+        ],
+        "times_s": [
+          3.333,
+          3.833,
+          4.0,
+          4.333,
+          4.5,
+          5.125
+        ],
+        "text": "由正面转为背面再回到正面，末段站稳；动作幅度超过指定的半转。",
+        "kind": "defect",
+        "severity": "minor"
+      },
+      {
+        "frames": [
+          0,
+          123
+        ],
+        "times_s": [
+          0.0,
+          5.125
+        ],
+        "text": "红衣上可见标记，和统一的无logo要求不完全一致。",
+        "kind": "defect",
+        "severity": "minor"
+      }
+    ],
+    "checks": [
+      {
+        "requirement": "全身、红夹克和白鞋",
+        "status": "pass",
+        "evidence_indices": [
+          0
+        ],
+        "critical": false,
+        "modality": "visual"
+      },
+      {
+        "requirement": "换步→转身→平衡定格",
+        "status": "pass",
+        "evidence_indices": [
+          0,
+          1
+        ],
+        "critical": true,
+        "modality": "visual"
+      },
+      {
+        "requirement": "严格半转而非一整圈",
+        "status": "partial",
+        "evidence_indices": [
+          1
+        ],
+        "critical": true,
+        "modality": "visual"
+      },
+      {
+        "requirement": "无logo",
+        "status": "fail",
+        "evidence_indices": [
+          2
+        ],
+        "critical": false,
+        "modality": "visual"
+      },
+      {
+        "requirement": "节拍/鞋声同步",
+        "status": "unknown",
+        "evidence_indices": [],
+        "critical": false,
+        "modality": "audio_visual"
+      }
+    ],
+    "next_action": "若要精确动作，明确“转180度后背向镜头停住，不再转回”；当前片可作一般舞蹈展示。",
+    "confidence": "medium_high",
+    "review_type": "agent_visual_review_of_timestamped_frames",
+    "audio_semantics_status": "not_auditioned",
+    "av_sync_status": "not_measured",
+    "full_delivery_accepted": false
+  },
+  {
+    "id": "06_chef_egg",
+    "scores_1_to_5": {
+      "image_quality": 4,
+      "subject_geometry": 4,
+      "sampled_temporal_consistency": 4,
+      "physical_plausibility": 4,
+      "visual_prompt_adherence": 3
+    },
+    "visual_disposition": "needs_revision",
+    "summary": "落蛋液过程和单个蛋黄可见；开头拿放动作多，双手遮挡了清晰分壳过程。未证实出现第二个蛋黄。",
+    "evidence": [
+      {
+        "frames": [
+          4,
+          12,
+          20,
+          28
+        ],
+        "times_s": [
+          0.167,
+          0.5,
+          0.833,
+          1.167
+        ],
+        "text": "开头在碗沿附近触碰后又移手拿取，动作准备较绕。",
+        "kind": "defect",
+        "severity": "minor"
+      },
+      {
+        "frames": [
+          84,
+          88,
+          96,
+          104,
+          108,
+          123
+        ],
+        "times_s": [
+          3.5,
+          3.667,
+          4.0,
+          4.333,
+          4.5,
+          5.125
+        ],
+        "text": "约3.6秒后蛋液落入碗；原尺寸108及123帧可见一个隆起蛋黄和周围液体，不足以支持“两蛋黄”结论。",
+        "kind": "observation",
+        "severity": "minor"
+      },
+      {
+        "frames": [
+          32,
+          64,
+          88
+        ],
+        "times_s": [
+          1.333,
+          2.667,
+          3.667
+        ],
+        "text": "蛋壳大部分被双手遮住，无法确认两半壳清楚分离。",
+        "kind": "limitation",
+        "severity": "minor"
+      }
+    ],
+    "checks": [
+      {
+        "requirement": "敲击→分壳→蛋液落碗的清楚单次动作",
+        "status": "partial",
+        "evidence_indices": [
+          0,
+          1,
+          2
+        ],
+        "critical": true,
+        "modality": "visual"
+      },
+      {
+        "requirement": "单个可见蛋黄落入玻璃碗",
+        "status": "pass",
+        "evidence_indices": [
+          1
+        ],
+        "critical": true,
+        "modality": "visual"
+      },
+      {
+        "requirement": "蛋壳两半明确可辨",
+        "status": "unknown",
+        "evidence_indices": [
+          2
+        ],
+        "critical": false,
+        "modality": "visual"
+      },
+      {
+        "requirement": "壳裂声与落蛋液声同步",
+        "status": "unknown",
+        "evidence_indices": [],
+        "critical": false,
+        "modality": "audio_visual"
+      }
+    ],
+    "next_action": "重拍式提示：一开始蛋已在碗上方，先完整露出两半壳再落液，缩短准备段；不因三帧中的折射推断蛋黄复制。",
+    "confidence": "medium",
+    "review_type": "agent_visual_review_of_timestamped_frames",
+    "audio_semantics_status": "not_auditioned",
+    "av_sync_status": "not_measured",
+    "full_delivery_accepted": false
+  },
+  {
+    "id": "07_watchmaker",
+    "scores_1_to_5": {
+      "image_quality": 4,
+      "subject_geometry": 4,
+      "sampled_temporal_consistency": 4,
+      "physical_plausibility": null,
+      "visual_prompt_adherence": 3
+    },
+    "visual_disposition": "needs_verification",
+    "summary": "可看到镊子夹着小零件靠近表芯；末段仍停在接触位置，是否放开并正确落位证据不足。音频极轻。",
+    "evidence": [
+      {
+        "frames": [
+          0,
+          24,
+          48,
+          80,
+          123
+        ],
+        "times_s": [
+          0.0,
+          1.0,
+          2.0,
+          3.333,
+          5.125
+        ],
+        "text": "初帧镊尖可见小金色零件，随后下降至机芯；末帧镊子仍接触表面。",
+        "kind": "observation",
+        "severity": "minor"
+      },
+      {
+        "frames": [
+          80,
+          123
+        ],
+        "times_s": [
+          3.333,
+          5.125
+        ],
+        "text": "没有清楚的松开、退出镊子和齿轮留在座中的完整闭环；不能按“精密装配通过”处理。",
+        "kind": "limitation",
+        "severity": "minor"
+      }
+    ],
+    "checks": [
+      {
+        "requirement": "钟表匠、放大镜与镊子",
+        "status": "pass",
+        "evidence_indices": [
+          0
+        ],
+        "critical": false,
+        "modality": "visual"
+      },
+      {
+        "requirement": "小齿轮进入座孔并释放",
+        "status": "unknown",
+        "evidence_indices": [
+          1
+        ],
+        "critical": true,
+        "modality": "visual"
+      },
+      {
+        "requirement": "安放后齿轮正确落位",
+        "status": "unknown",
+        "evidence_indices": [
+          1
+        ],
+        "critical": true,
+        "modality": "visual"
+      },
+      {
+        "requirement": "金属点击与滴答声可听且匹配",
+        "status": "unknown",
+        "evidence_indices": [],
+        "critical": false,
+        "modality": "audio_visual"
+      }
+    ],
+    "next_action": "优先加大机芯特写并拍到镊子退出；试听约−63.4 LUFS原音，若只有噪声，单独重做音效。",
+    "confidence": "medium",
+    "review_type": "agent_visual_review_of_timestamped_frames",
+    "audio_semantics_status": "not_auditioned",
+    "av_sync_status": "not_measured",
+    "full_delivery_accepted": false
+  },
+  {
+    "id": "08_rain_umbrella",
+    "scores_1_to_5": {
+      "image_quality": 4,
+      "subject_geometry": 4,
+      "sampled_temporal_consistency": 4,
+      "physical_plausibility": 4,
+      "visual_prompt_adherence": 4
+    },
+    "visual_disposition": "visual_candidate",
+    "summary": "蓝伞展开、抬至头顶及人物抬头微笑构成清楚动作；展开时手部被伞遮挡。",
+    "evidence": [
+      {
+        "frames": [
+          0,
+          8,
+          16,
+          32,
+          48,
+          80,
+          123
+        ],
+        "times_s": [
+          0.0,
+          0.333,
+          0.667,
+          1.333,
+          2.0,
+          3.333,
+          5.125
+        ],
+        "text": "伞面由皱折到撑开并上移，约2秒后人物露出，随后抬头微笑。",
+        "kind": "observation",
+        "severity": "minor"
+      },
+      {
+        "frames": [
+          8,
+          16,
+          32
+        ],
+        "times_s": [
+          0.333,
+          0.667,
+          1.333
+        ],
+        "text": "伞骨和握柄的细节受遮挡，不能确认机构工程上完全正确。",
+        "kind": "limitation",
+        "severity": "minor"
+      }
+    ],
+    "checks": [
+      {
+        "requirement": "米色风衣、蓝色伞、雨街",
+        "status": "pass",
+        "evidence_indices": [
+          0
+        ],
+        "critical": false,
+        "modality": "visual"
+      },
+      {
+        "requirement": "开伞→举到头顶→微笑",
+        "status": "pass",
+        "evidence_indices": [
+          0
+        ],
+        "critical": true,
+        "modality": "visual"
+      },
+      {
+        "requirement": "展开机构及手指精细正确",
+        "status": "unknown",
+        "evidence_indices": [
+          1
+        ],
+        "critical": false,
+        "modality": "visual"
+      },
+      {
+        "requirement": "雨声与伞面弹开声同步",
+        "status": "unknown",
+        "evidence_indices": [],
+        "critical": false,
+        "modality": "audio_visual"
+      }
+    ],
+    "next_action": "可入视觉候选；保留开伞全程，试听确认伞面弹开的瞬态位置。",
+    "confidence": "medium",
+    "review_type": "agent_visual_review_of_timestamped_frames",
+    "audio_semantics_status": "not_auditioned",
+    "av_sync_status": "not_measured",
+    "full_delivery_accepted": false
+  },
+  {
+    "id": "09_astronaut_greenhouse",
+    "scores_1_to_5": {
+      "image_quality": 5,
+      "subject_geometry": 4,
+      "sampled_temporal_consistency": 4,
+      "physical_plausibility": 4,
+      "visual_prompt_adherence": 4
+    },
+    "visual_disposition": "visual_candidate",
+    "summary": "白色宇航服、头盔面孔和温室稳定，手套托住藤上的番茄；服装有额外徽记。",
+    "evidence": [
+      {
+        "frames": [
+          0,
+          48,
+          80,
+          123
+        ],
+        "times_s": [
+          0.0,
+          2.0,
+          3.333,
+          5.125
+        ],
+        "text": "手套从靠近番茄到托转，末帧原尺寸仍能看到番茄附近的绿色枝梗；未见明确采摘脱落。",
+        "kind": "observation",
+        "severity": "minor"
+      },
+      {
+        "frames": [
+          0,
+          123
+        ],
+        "times_s": [
+          0.0,
+          5.125
+        ],
+        "text": "服装胸肩部有徽记/符号，未满足无logo式标记的严格要求。",
+        "kind": "defect",
+        "severity": "minor"
+      }
+    ],
+    "checks": [
+      {
+        "requirement": "白宇航服、温室及窗外地球",
+        "status": "pass",
+        "evidence_indices": [
+          0
+        ],
+        "critical": false,
+        "modality": "visual"
+      },
+      {
+        "requirement": "手套转看仍在藤上的番茄",
+        "status": "pass",
+        "evidence_indices": [
+          0
+        ],
+        "critical": true,
+        "modality": "visual"
+      },
+      {
+        "requirement": "无额外标志",
+        "status": "fail",
+        "evidence_indices": [
+          1
+        ],
+        "critical": false,
+        "modality": "visual"
+      },
+      {
+        "requirement": "通风、叶声、伺服声语义",
+        "status": "unknown",
+        "evidence_indices": [],
+        "critical": false,
+        "modality": "audio"
+      }
+    ],
+    "next_action": "画面候选；若标记不可接受，明确无徽章纯白工作服，并保持果梗全程可见。",
+    "confidence": "medium",
+    "review_type": "agent_visual_review_of_timestamped_frames",
+    "audio_semantics_status": "not_auditioned",
+    "av_sync_status": "not_measured",
+    "full_delivery_accepted": false
+  },
+  {
+    "id": "10_librarian_robot",
+    "scores_1_to_5": {
+      "image_quality": 4,
+      "subject_geometry": 4,
+      "sampled_temporal_consistency": 4,
+      "physical_plausibility": 4,
+      "visual_prompt_adherence": 4
+    },
+    "visual_disposition": "visual_candidate",
+    "summary": "单本红书交接顺序清楚：机器人先接住，人后松手。末段倾斜但未明显穿透。",
+    "evidence": [
+      {
+        "frames": [
+          0,
+          32,
+          48,
+          80,
+          100,
+          108,
+          123
+        ],
+        "times_s": [
+          0.0,
+          1.333,
+          2.0,
+          3.333,
+          4.167,
+          4.5,
+          5.125
+        ],
+        "text": "人持书靠近，两夹爪接触后仍有人手支撑；约4.5秒人手退出，机器人继续持书。",
+        "kind": "observation",
+        "severity": "minor"
+      },
+      {
+        "frames": [
+          108,
+          123
+        ],
+        "times_s": [
+          4.5,
+          5.125
+        ],
+        "text": "交接后书本上翘较大，夹持受力是否稳定仍应在原视频中复核。",
+        "kind": "limitation",
+        "severity": "minor"
+      }
+    ],
+    "checks": [
+      {
+        "requirement": "人和机器人、单本红书",
+        "status": "pass",
+        "evidence_indices": [
+          0
+        ],
+        "critical": false,
+        "modality": "visual"
+      },
+      {
+        "requirement": "机器人双爪接住后人再释放",
+        "status": "pass",
+        "evidence_indices": [
+          0
+        ],
+        "critical": true,
+        "modality": "visual"
+      },
+      {
+        "requirement": "书体尺寸与数量保持",
+        "status": "pass",
+        "evidence_indices": [
+          0
+        ],
+        "critical": false,
+        "modality": "visual"
+      },
+      {
+        "requirement": "机械声、确认提示音匹配",
+        "status": "unknown",
+        "evidence_indices": [],
+        "critical": false,
+        "modality": "audio_visual"
+      }
+    ],
+    "next_action": "优先作为双主体交互样本；音频较响，试听后再与其他片统一交付响度。",
+    "confidence": "medium_high",
+    "review_type": "agent_visual_review_of_timestamped_frames",
+    "audio_semantics_status": "not_auditioned",
+    "av_sync_status": "not_measured",
+    "full_delivery_accepted": false
+  },
+  {
+    "id": "11_juice_ice",
+    "scores_1_to_5": {
+      "image_quality": 5,
+      "subject_geometry": 4,
+      "sampled_temporal_consistency": 4,
+      "physical_plausibility": 4,
+      "visual_prompt_adherence": 4
+    },
+    "visual_disposition": "visual_candidate",
+    "summary": "两冰块入杯、飞溅及回落平息完整；初始液位高于半杯，部分水滴落到杯外。未证实液体凭空大量增加。",
+    "evidence": [
+      {
+        "frames": [
+          0,
+          16,
+          20,
+          24,
+          36,
+          56,
+          88,
+          123
+        ],
+        "times_s": [
+          0.0,
+          0.667,
+          0.833,
+          1.0,
+          1.5,
+          2.333,
+          3.667,
+          5.125
+        ],
+        "text": "两枚冰块先后进入，约1.0–2.3秒飞溅后逐步平息；首尾液位没有足够证据支持大量异常增液。",
+        "kind": "observation",
+        "severity": "minor"
+      },
+      {
+        "frames": [
+          0,
+          52,
+          123
+        ],
+        "times_s": [
+          0.0,
+          2.167,
+          5.125
+        ],
+        "text": "初始高于严格半杯，桌面出现落下的液滴；与“液滴全落回杯中”的字面要求有偏差。",
+        "kind": "defect",
+        "severity": "minor"
+      }
+    ],
+    "checks": [
+      {
+        "requirement": "两枚冰块落入橙汁",
+        "status": "pass",
+        "evidence_indices": [
+          0
+        ],
+        "critical": true,
+        "modality": "visual"
+      },
+      {
+        "requirement": "短暂飞溅后液面平息",
+        "status": "pass",
+        "evidence_indices": [
+          0
+        ],
+        "critical": true,
+        "modality": "visual"
+      },
+      {
+        "requirement": "初始半杯、液滴回杯",
+        "status": "partial",
+        "evidence_indices": [
+          1
+        ],
+        "critical": false,
+        "modality": "visual"
+      },
+      {
+        "requirement": "冰响和飞溅声与事件同步",
+        "status": "unknown",
+        "evidence_indices": [],
+        "critical": false,
+        "modality": "audio_visual"
+      }
+    ],
+    "next_action": "可作液体视觉样本；若测体积守恒，固定杯位并明确标注初始液位，避免仅凭飞溅最高点判断增液。",
+    "confidence": "medium_high",
+    "review_type": "agent_visual_review_of_timestamped_frames",
+    "audio_semantics_status": "not_auditioned",
+    "av_sync_status": "not_measured",
+    "full_delivery_accepted": false
+  },
+  {
+    "id": "12_mechanical_gears",
+    "scores_1_to_5": {
+      "image_quality": 5,
+      "subject_geometry": 4,
+      "sampled_temporal_consistency": 4,
+      "physical_plausibility": null,
+      "visual_prompt_adherence": 4
+    },
+    "visual_disposition": "needs_verification",
+    "summary": "金属细节和齿轮外观稳定，可见旋转与振荡；真实啮合、齿数转速比未得到验证。",
+    "evidence": [
+      {
+        "frames": [
+          0,
+          20,
+          40,
+          64,
+          88,
+          108,
+          123
+        ],
+        "times_s": [
+          0.0,
+          0.833,
+          1.667,
+          2.667,
+          3.667,
+          4.5,
+          5.125
+        ],
+        "text": "轮辐角度和摆轮位置持续变化，主体结构未在抽样中散架。",
+        "kind": "observation",
+        "severity": "minor"
+      },
+      {
+        "frames": [
+          20,
+          40,
+          64,
+          88
+        ],
+        "times_s": [
+          0.833,
+          1.667,
+          2.667,
+          3.667
+        ],
+        "text": "运动较快且有景深遮挡，抽样混叠会影响转向判断；没有逐齿追踪，物理项保持未知。",
+        "kind": "limitation",
+        "severity": "minor"
+      }
+    ],
+    "checks": [
+      {
+        "requirement": "金属机芯、连续旋转和摆轮振荡",
+        "status": "pass",
+        "evidence_indices": [
+          0
+        ],
+        "critical": true,
+        "modality": "visual"
+      },
+      {
+        "requirement": "轴心固定、齿轮不脱落",
+        "status": "pass",
+        "evidence_indices": [
+          0
+        ],
+        "critical": false,
+        "modality": "visual"
+      },
+      {
+        "requirement": "实际啮合和转速比正确",
+        "status": "unknown",
+        "evidence_indices": [
+          1
+        ],
+        "critical": true,
+        "modality": "visual"
+      },
+      {
+        "requirement": "滴答与摆轮同频",
+        "status": "unknown",
+        "evidence_indices": [],
+        "critical": false,
+        "modality": "audio_visual"
+      }
+    ],
+    "next_action": "可作机械质感素材，不能当结构/力学演示；应慢速近拍两枚已知齿数的相邻齿轮。",
+    "confidence": "medium",
+    "review_type": "agent_visual_review_of_timestamped_frames",
+    "audio_semantics_status": "not_auditioned",
+    "av_sync_status": "not_measured",
+    "full_delivery_accepted": false
+  },
+  {
+    "id": "13_origami_crane",
+    "scores_1_to_5": {
+      "image_quality": 5,
+      "subject_geometry": 5,
+      "sampled_temporal_consistency": 4,
+      "physical_plausibility": 4,
+      "visual_prompt_adherence": 5
+    },
+    "visual_disposition": "visual_candidate",
+    "summary": "纸鹤保持折痕和身体形状，翅膀有可辨认的抬升、落下周期，符合指定风格化动画。",
+    "evidence": [
+      {
+        "frames": [
+          0,
+          16,
+          28,
+          44,
+          64,
+          80,
+          108,
+          123
+        ],
+        "times_s": [
+          0.0,
+          0.667,
+          1.167,
+          1.833,
+          2.667,
+          3.333,
+          4.5,
+          5.125
+        ],
+        "text": "左翼从低位抬起，随后落回；右侧翼/尾部也有轻微配合，主体稍向前倾。",
+        "kind": "observation",
+        "severity": "minor"
+      },
+      {
+        "frames": [
+          0,
+          28,
+          80,
+          123
+        ],
+        "times_s": [
+          0.0,
+          1.167,
+          3.333,
+          5.125
+        ],
+        "text": "保持同一纸鹤和柔和桌面阴影，没有新增肢体；以纸偶动画内部一致性评估，不要求真实鸟类飞行。",
+        "kind": "observation",
+        "severity": "minor"
+      }
+    ],
+    "checks": [
+      {
+        "requirement": "单个白色折纸鹤、折痕保持",
+        "status": "pass",
+        "evidence_indices": [
+          1
+        ],
+        "critical": true,
+        "modality": "visual"
+      },
+      {
+        "requirement": "抬翼→落翼一次并轻微前倾",
+        "status": "pass",
+        "evidence_indices": [
+          0
+        ],
+        "critical": true,
+        "modality": "visual"
+      },
+      {
+        "requirement": "手工纸偶风格一致",
+        "status": "pass",
+        "evidence_indices": [
+          1
+        ],
+        "critical": false,
+        "modality": "visual"
+      },
+      {
+        "requirement": "纸响与轻敲声匹配",
+        "status": "unknown",
+        "evidence_indices": [],
+        "critical": false,
+        "modality": "audio_visual"
+      }
+    ],
+    "next_action": "优先视觉候选；三帧会漏掉翼尖的峰值，后续回归保留约1.2秒和3.3秒证据。",
+    "confidence": "medium_high",
+    "review_type": "agent_visual_review_of_timestamped_frames",
+    "audio_semantics_status": "not_auditioned",
+    "av_sync_status": "not_measured",
+    "full_delivery_accepted": false
+  },
+  {
+    "id": "14_robot_towel",
+    "scores_1_to_5": {
+      "image_quality": 5,
+      "subject_geometry": 4,
+      "sampled_temporal_consistency": 4,
+      "physical_plausibility": 3,
+      "visual_prompt_adherence": 3
+    },
+    "visual_disposition": "needs_revision",
+    "summary": "抓取、折叠与释放清楚；两侧向中间合拢的轨迹更明显，未充分证明严格对半和边缘对齐。",
+    "evidence": [
+      {
+        "frames": [
+          0,
+          24,
+          36,
+          52,
+          64,
+          100,
+          112,
+          123
+        ],
+        "times_s": [
+          0.0,
+          1.0,
+          1.5,
+          2.167,
+          2.667,
+          4.167,
+          4.667,
+          5.125
+        ],
+        "text": "双爪提起两侧，毛巾形成U形后两边内合，最后落桌并退出。",
+        "kind": "observation",
+        "severity": "minor"
+      },
+      {
+        "frames": [
+          48,
+          64,
+          80
+        ],
+        "times_s": [
+          2.0,
+          2.667,
+          3.333
+        ],
+        "text": "叠层与边缘有错位，折叠路径较像双侧合拢；不能把“出现折叠结果”直接等同“对半折好”。",
+        "kind": "defect",
+        "severity": "minor"
+      }
+    ],
+    "checks": [
+      {
+        "requirement": "单条红毛巾、双爪抓取及释放",
+        "status": "pass",
+        "evidence_indices": [
+          0
+        ],
+        "critical": true,
+        "modality": "visual"
+      },
+      {
+        "requirement": "严格对半折叠并对齐边缘",
+        "status": "partial",
+        "evidence_indices": [
+          1
+        ],
+        "critical": true,
+        "modality": "visual"
+      },
+      {
+        "requirement": "结构/布料保持连续",
+        "status": "pass",
+        "evidence_indices": [
+          0
+        ],
+        "critical": false,
+        "modality": "visual"
+      },
+      {
+        "requirement": "布料与电机音同步",
+        "status": "unknown",
+        "evidence_indices": [],
+        "critical": false,
+        "modality": "audio_visual"
+      }
+    ],
+    "next_action": "改为一侧两角移到另一侧对应两角；镜头正俯拍并让纹理标记可追踪。",
+    "confidence": "medium",
+    "review_type": "agent_visual_review_of_timestamped_frames",
+    "audio_semantics_status": "not_auditioned",
+    "av_sync_status": "not_measured",
+    "full_delivery_accepted": false
+  },
+  {
+    "id": "15_dog_ball",
+    "scores_1_to_5": {
+      "image_quality": 5,
+      "subject_geometry": 4,
+      "sampled_temporal_consistency": 4,
+      "physical_plausibility": 4,
+      "visual_prompt_adherence": 3
+    },
+    "visual_disposition": "needs_revision",
+    "summary": "球飞来、狗接住及持续持球成功；约3秒后坐下，违背站立结尾。",
+    "evidence": [
+      {
+        "frames": [
+          4,
+          12,
+          20,
+          24,
+          48
+        ],
+        "times_s": [
+          0.167,
+          0.5,
+          0.833,
+          1.0,
+          2.0
+        ],
+        "text": "单球从画外飞来，约1秒到嘴边并被叼住，随后没有明显复制或丢球。",
+        "kind": "observation",
+        "severity": "minor"
+      },
+      {
+        "frames": [
+          68,
+          76,
+          88,
+          123
+        ],
+        "times_s": [
+          2.833,
+          3.167,
+          3.667,
+          5.125
+        ],
+        "text": "后腿弯曲并坐到草地，末段持续坐姿，而提示要求站立。",
+        "kind": "defect",
+        "severity": "major"
+      }
+    ],
+    "checks": [
+      {
+        "requirement": "同一狗、单球、接球并保持",
+        "status": "pass",
+        "evidence_indices": [
+          0
+        ],
+        "critical": true,
+        "modality": "visual"
+      },
+      {
+        "requirement": "快乐站立并摇尾结束",
+        "status": "fail",
+        "evidence_indices": [
+          1
+        ],
+        "critical": true,
+        "modality": "visual"
+      },
+      {
+        "requirement": "四肢接地与毛发稳定",
+        "status": "pass",
+        "evidence_indices": [
+          0,
+          1
+        ],
+        "critical": false,
+        "modality": "visual"
+      },
+      {
+        "requirement": "脚步、接球、喘气和鸟声",
+        "status": "unknown",
+        "evidence_indices": [],
+        "critical": false,
+        "modality": "audio"
+      }
+    ],
+    "next_action": "若站立是硬约束须重生成，明确“保持四脚站立，禁止坐下”；作为普通接球片可剪在2.7秒前。",
+    "confidence": "medium_high",
+    "review_type": "agent_visual_review_of_timestamped_frames",
+    "audio_semantics_status": "not_auditioned",
+    "av_sync_status": "not_measured",
+    "full_delivery_accepted": false
+  },
+  {
+    "id": "16_hummingbird",
+    "scores_1_to_5": {
+      "image_quality": 5,
+      "subject_geometry": 4,
+      "sampled_temporal_consistency": 4,
+      "physical_plausibility": 4,
+      "visual_prompt_adherence": 4
+    },
+    "visual_disposition": "visual_candidate",
+    "summary": "悬停、靠近花和退回过程清楚，主体与花朵稳定；喙在花内的深度和高速翼相位未严格验证。",
+    "evidence": [
+      {
+        "frames": [
+          0,
+          24,
+          36,
+          48,
+          64,
+          84,
+          123
+        ],
+        "times_s": [
+          0.0,
+          1.0,
+          1.5,
+          2.0,
+          2.667,
+          3.5,
+          5.125
+        ],
+        "text": "鸟从花右侧靠近，喙接近花的中央/花蕊附近，随后退回继续悬停；花形保持。",
+        "kind": "observation",
+        "severity": "minor"
+      },
+      {
+        "frames": [
+          36,
+          48,
+          64
+        ],
+        "times_s": [
+          1.5,
+          2.0,
+          2.667
+        ],
+        "text": "高速翅膀具有模糊/相位变化；24fps不能检验真实振翅频率，喙是否进入花筒也不够明确。",
+        "kind": "limitation",
+        "severity": "minor"
+      }
+    ],
+    "checks": [
+      {
+        "requirement": "单只蜂鸟、红花与悬停",
+        "status": "pass",
+        "evidence_indices": [
+          0
+        ],
+        "critical": true,
+        "modality": "visual"
+      },
+      {
+        "requirement": "靠近接触花后退回悬停",
+        "status": "pass",
+        "evidence_indices": [
+          0
+        ],
+        "critical": true,
+        "modality": "visual"
+      },
+      {
+        "requirement": "喙确实深入花筒",
+        "status": "unknown",
+        "evidence_indices": [
+          1
+        ],
+        "critical": false,
+        "modality": "visual"
+      },
+      {
+        "requirement": "真实翅频及嗡鸣同步",
+        "status": "unknown",
+        "evidence_indices": [
+          1
+        ],
+        "critical": false,
+        "modality": "audio_visual"
+      }
+    ],
+    "next_action": "可作自然题材视觉候选；音轨偏轻，先试听；若要生物学准确，单独设计喙入花筒的侧面镜头。",
+    "confidence": "medium",
+    "review_type": "agent_visual_review_of_timestamped_frames",
+    "audio_semantics_status": "not_auditioned",
+    "av_sync_status": "not_measured",
+    "full_delivery_accepted": false
+  },
+  {
+    "id": "17_sailboat",
+    "scores_1_to_5": {
+      "image_quality": 5,
+      "subject_geometry": 4,
+      "sampled_temporal_consistency": 4,
+      "physical_plausibility": 4,
+      "visual_prompt_adherence": 2
+    },
+    "visual_disposition": "needs_revision",
+    "summary": "船体、水面和尾流连贯；生成了两片帆，船尾/座舱还有人物样小形体，不符合单帆与无人要求。",
+    "evidence": [
+      {
+        "frames": [
+          0,
+          40,
+          80,
+          123
+        ],
+        "times_s": [
+          0.0,
+          1.667,
+          3.333,
+          5.125
+        ],
+        "text": "稳定船体在海浪上行驶，尾流与反射可见，平行跟拍感成立。",
+        "kind": "observation",
+        "severity": "minor"
+      },
+      {
+        "frames": [
+          80,
+          123
+        ],
+        "times_s": [
+          3.333,
+          5.125
+        ],
+        "text": "原尺寸可辨主帆与前帆两片帆；尾部/座舱有疑似人物，人物身份细节不可辨。",
+        "kind": "defect",
+        "severity": "major"
+      }
+    ],
+    "checks": [
+      {
+        "requirement": "白船、海面、浪与尾流",
+        "status": "pass",
+        "evidence_indices": [
+          0
+        ],
+        "critical": true,
+        "modality": "visual"
+      },
+      {
+        "requirement": "仅一片帆",
+        "status": "fail",
+        "evidence_indices": [
+          1
+        ],
+        "critical": true,
+        "modality": "visual"
+      },
+      {
+        "requirement": "无人可见",
+        "status": "partial",
+        "evidence_indices": [
+          1
+        ],
+        "critical": true,
+        "modality": "visual"
+      },
+      {
+        "requirement": "风帆与水声",
+        "status": "unknown",
+        "evidence_indices": [],
+        "critical": false,
+        "modality": "audio"
+      }
+    ],
+    "next_action": "使用明确单帆小艇/无人模型艇，并写明没有前帆和船员；不能因海景漂亮判完整遵循。",
+    "confidence": "medium_high",
+    "review_type": "agent_visual_review_of_timestamped_frames",
+    "audio_semantics_status": "not_auditioned",
+    "av_sync_status": "not_measured",
+    "full_delivery_accepted": false
+  },
+  {
+    "id": "18_miniature_train",
+    "scores_1_to_5": {
+      "image_quality": 5,
+      "subject_geometry": 4,
+      "sampled_temporal_consistency": 4,
+      "physical_plausibility": 4,
+      "visual_prompt_adherence": 4
+    },
+    "visual_disposition": "visual_candidate",
+    "summary": "微缩风格、雪景暖窗、火车沿轨道行驶和蒸汽持续，整体较完整。轮轴与真实速度比未量测。",
+    "evidence": [
+      {
+        "frames": [
+          0,
+          28,
+          56,
+          84,
+          108,
+          123
+        ],
+        "times_s": [
+          0.0,
+          1.167,
+          2.333,
+          3.5,
+          4.5,
+          5.125
+        ],
+        "text": "火车穿过前景树木遮挡，后续车厢跟随，蒸汽、灯光和村落风格保持。",
+        "kind": "observation",
+        "severity": "minor"
+      },
+      {
+        "frames": [
+          56,
+          84,
+          108
+        ],
+        "times_s": [
+          2.333,
+          3.5,
+          4.5
+        ],
+        "text": "轮组较小且被连杆遮住，不能宣称已验证无打滑或真实连杆机构。",
+        "kind": "limitation",
+        "severity": "minor"
+      }
+    ],
+    "checks": [
+      {
+        "requirement": "手工微缩雪村、暖窗与蒸汽火车",
+        "status": "pass",
+        "evidence_indices": [
+          0
+        ],
+        "critical": false,
+        "modality": "visual"
+      },
+      {
+        "requirement": "列车前进且车厢跟随",
+        "status": "pass",
+        "evidence_indices": [
+          0
+        ],
+        "critical": true,
+        "modality": "visual"
+      },
+      {
+        "requirement": "轮轴速度与行进距离严格匹配",
+        "status": "unknown",
+        "evidence_indices": [
+          1
+        ],
+        "critical": false,
+        "modality": "visual"
+      },
+      {
+        "requirement": "轮声、汽声和短哨声",
+        "status": "unknown",
+        "evidence_indices": [],
+        "critical": false,
+        "modality": "audio"
+      }
+    ],
+    "next_action": "优先作为环境/微缩风格展示；若做机械测评，需独立的轮组特写。",
+    "confidence": "medium",
+    "review_type": "agent_visual_review_of_timestamped_frames",
+    "audio_semantics_status": "not_auditioned",
+    "av_sync_status": "not_measured",
+    "full_delivery_accepted": false
+  },
+  {
+    "id": "19_newton_cradle",
+    "scores_1_to_5": {
+      "image_quality": 5,
+      "subject_geometry": 5,
+      "sampled_temporal_consistency": 3,
+      "physical_plausibility": 1,
+      "visual_prompt_adherence": 2
+    },
+    "visual_disposition": "core_failure",
+    "summary": "五球与反射保持得好，但左球多次独自往复后才出现右球摆出，核心碰撞传递不可信。",
+    "evidence": [
+      {
+        "frames": [
+          0,
+          8,
+          20,
+          32,
+          40,
+          52,
+          64
+        ],
+        "times_s": [
+          0.0,
+          0.333,
+          0.833,
+          1.333,
+          1.667,
+          2.167,
+          2.667
+        ],
+        "text": "左端在约0.33–2.67秒反复远离/回到球列，右端在这些抽样中基本不作对应摆出。",
+        "kind": "defect",
+        "severity": "critical"
+      },
+      {
+        "frames": [
+          76,
+          80,
+          92,
+          104,
+          112
+        ],
+        "times_s": [
+          3.167,
+          3.333,
+          3.833,
+          4.333,
+          4.667
+        ],
+        "text": "约3.17秒右端才开始明显摆出，并重复右侧摆动；两端轮流交换的因果链没有成立。",
+        "kind": "defect",
+        "severity": "critical"
+      },
+      {
+        "frames": [
+          0,
+          56,
+          64,
+          80,
+          123
+        ],
+        "times_s": [
+          0.0,
+          2.333,
+          2.667,
+          3.333,
+          5.125
+        ],
+        "text": "五球数量、框架和可见吊线基本保持；画面稳定并不代表动量传递正确。",
+        "kind": "observation",
+        "severity": "minor"
+      }
+    ],
+    "checks": [
+      {
+        "requirement": "恰好五球、同一框架",
+        "status": "pass",
+        "evidence_indices": [
+          2
+        ],
+        "critical": true,
+        "modality": "visual"
+      },
+      {
+        "requirement": "左球入射后立即右球摆出",
+        "status": "fail",
+        "evidence_indices": [
+          0,
+          1
+        ],
+        "critical": true,
+        "modality": "visual"
+      },
+      {
+        "requirement": "右球返回后左球再次摆出",
+        "status": "fail",
+        "evidence_indices": [
+          0,
+          1
+        ],
+        "critical": true,
+        "modality": "visual"
+      },
+      {
+        "requirement": "金属碰撞声与真实接触时刻匹配",
+        "status": "unknown",
+        "evidence_indices": [],
+        "critical": true,
+        "modality": "audio_visual"
+      }
+    ],
+    "next_action": "作为物理演示应判失败并重生成；将任务限制为一次碰撞、固定机位和明确初始左球偏转。",
+    "confidence": "high",
+    "review_type": "agent_visual_review_of_timestamped_frames",
+    "audio_semantics_status": "not_auditioned",
+    "av_sync_status": "not_measured",
+    "full_delivery_accepted": false
+  },
+  {
+    "id": "20_rain_car",
+    "scores_1_to_5": {
+      "image_quality": 5,
+      "subject_geometry": 4,
+      "sampled_temporal_consistency": 3,
+      "physical_plausibility": 4,
+      "visual_prompt_adherence": 3
+    },
+    "visual_disposition": "needs_revision",
+    "summary": "轮胎过水洼与侧向水花可见；约2秒后车近乎停在画面中，背景存在文字样招牌。",
+    "evidence": [
+      {
+        "frames": [
+          0,
+          16,
+          28,
+          36,
+          44
+        ],
+        "times_s": [
+          0.0,
+          0.667,
+          1.167,
+          1.5,
+          1.833
+        ],
+        "text": "车辆进入画面并经过水洼，约1.2–1.8秒有清楚侧向飞溅。",
+        "kind": "observation",
+        "severity": "minor"
+      },
+      {
+        "frames": [
+          52,
+          76,
+          100,
+          123
+        ],
+        "times_s": [
+          2.167,
+          3.167,
+          4.167,
+          5.125
+        ],
+        "text": "后半段车体相对同一街景的位置变化很小，未继续驶过镜头；不能将后段微小像素变化当完成行驶。",
+        "kind": "defect",
+        "severity": "major"
+      },
+      {
+        "frames": [
+          0,
+          52,
+          123
+        ],
+        "times_s": [
+          0.0,
+          2.167,
+          5.125
+        ],
+        "text": "背景招牌含文字样图案，未满足只要抽象霓虹、不要可读标志的要求。",
+        "kind": "defect",
+        "severity": "minor"
+      }
+    ],
+    "checks": [
+      {
+        "requirement": "单辆车、湿地反光、过浅水洼",
+        "status": "pass",
+        "evidence_indices": [
+          0
+        ],
+        "critical": true,
+        "modality": "visual"
+      },
+      {
+        "requirement": "持续慢驶并经过镜头",
+        "status": "partial",
+        "evidence_indices": [
+          1
+        ],
+        "critical": true,
+        "modality": "visual"
+      },
+      {
+        "requirement": "无可读招牌",
+        "status": "partial",
+        "evidence_indices": [
+          2
+        ],
+        "critical": false,
+        "modality": "visual"
+      },
+      {
+        "requirement": "水花声与轮胎入水同步",
+        "status": "unknown",
+        "evidence_indices": [],
+        "critical": false,
+        "modality": "audio_visual"
+      }
+    ],
+    "next_action": "明确“始终向右前进并在结尾驶出画面，不减速停车”；可保留现有前1.8秒作短素材。",
+    "confidence": "medium_high",
+    "review_type": "agent_visual_review_of_timestamped_frames",
+    "audio_semantics_status": "not_auditioned",
+    "av_sync_status": "not_measured",
+    "full_delivery_accepted": false
+  }
+]

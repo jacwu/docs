@@ -1,0 +1,51 @@
+{
+  "version": "H3-local-eval-v1.0",
+  "scope": "20 batch outputs plus one baseline; no benchmark-level model ranking",
+  "reviewer": "Codex agent, one evaluator",
+  "axes": [
+    {
+      "id": "image_quality",
+      "label": "单帧观感",
+      "weight": 15
+    },
+    {
+      "id": "subject_geometry",
+      "label": "主体与几何",
+      "weight": 20
+    },
+    {
+      "id": "sampled_temporal_consistency",
+      "label": "抽样时序一致性",
+      "weight": 20
+    },
+    {
+      "id": "physical_plausibility",
+      "label": "可见物理可信度",
+      "weight": 20
+    },
+    {
+      "id": "visual_prompt_adherence",
+      "label": "视觉提示词遵循",
+      "weight": 25
+    }
+  ],
+  "score_anchors": {
+    "1": "严重错误，目标能力基本失败",
+    "2": "主要缺陷，妨碍目标任务",
+    "3": "部分达到，有明显偏差",
+    "4": "大体达到，存在轻微问题或精细证据限制",
+    "5": "在本次观察覆盖中表现充分；不代表全帧无缺陷"
+  },
+  "unknown_policy": "Use null/unknown, never substitute zero or an assumed pass; no total when an axis is unknown.",
+  "total_formula": "sum(weight * (score - 1) / 4), range 0..100; a local subjective index, not VBench, MOS, calibrated probability, or publication acceptance.",
+  "gates": "Technical failure or critical causal failure overrides any mean. visual_candidate requires no unresolved visual core failure and visual_prompt_adherence>=4. needs_revision has a visible instruction deviation; needs_verification has an unresolved visual core capability; core_failure has demonstrated critical failure. Every full_delivery_accepted remains false until relevant audio/AV review is complete.",
+  "sampling": "All 124 frames decoded and tested per file; semantic review uses 32 timestamped frames at indices 0,4,...120,123. Selected full-resolution frames reviewed. This is not real-time full-clip human viewing or exhaustive per-frame semantic labeling.",
+  "audio": "Local full-track PCM/loudness diagnostics for all21; offline base+small Whisper ASR on reference speech only. No listening panel, source-type classifier, musical/originality judgment, SyncNet, or perceptual AV synchronization run.",
+  "limitations": [
+    "One seed per scene, mixed aspect ratios and I2V/T2V; cannot estimate model success probability or diversity.",
+    "Author chosen prompts and single unblinded agent review; descriptive sample results, not independent human MOS.",
+    "No reference ground-truth video or baseline model; do not compute PSNR/SSIM/FVD as if they gave a valid generation ranking.",
+    "24fps and 0.167s semantic sample spacing can miss fast defects; gear direction/wing frequency can alias.",
+    "Appearance comparison is against the supplied reference depiction, not real-world identity verification."
+  ]
+}

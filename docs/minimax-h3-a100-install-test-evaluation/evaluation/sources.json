@@ -1,0 +1,35 @@
+{
+  "retrieved_date": "2026-11-01",
+  "sources": [
+    {
+      "title": "VBench (CVPR 2024), official repository",
+      "url": "https://github.com/Vchitect/VBench",
+      "used_for": "按多个维度区分视觉质量、时序与条件一致性；本地评分不复刻其分数。"
+    },
+    {
+      "title": "VBench-2.0, official methods and custom-input limits",
+      "url": "https://github.com/Vchitect/VBench/blob/master/VBench-2.0/README.md",
+      "used_for": "把人物、常识、控制和物理分开；官方只对部分维度开放自定义提示，不能把本20场景冒充完整榜单。"
+    },
+    {
+      "title": "AVGen-Bench, Microsoft official repository",
+      "url": "https://github.com/microsoft/AVGen-Bench",
+      "used_for": "音质、语义、声画同步、语音/口型分开；此处没有运行其模型评估流水线。"
+    },
+    {
+      "title": "Beyond FVD (ICLR 2025)",
+      "url": "https://arxiv.org/abs/2410.05203",
+      "used_for": "FVD在时序敏感性和估计样本量方面有局限；本小样本不计算分布分数。"
+    },
+    {
+      "title": "FFmpeg filters documentation",
+      "url": "https://ffmpeg.org/ffmpeg-filters.html",
+      "used_for": "ebur128的综合响度与峰值诊断；不把LUFS当语义或音画同步指标。"
+    },
+    {
+      "title": "faster-whisper, SYSTRAN official implementation",
+      "url": "https://github.com/SYSTRAN/faster-whisper",
+      "used_for": "离线CPU int8 ASR；两次识别不独立，也不能排除识别器共同误差。"
+    }
+  ]
+}
