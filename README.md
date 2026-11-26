@@ -32,3 +32,5 @@
 - [使用 PyTorch + CUDA 在 L4 上微调 Qwen](docs/pytorch-cuda-l4-qwen-finetuning/pytorch-cuda-l4-qwen-finetuning.md)
 - [在 A100 上安装 MiniMax H3：部署、视频评估与性能实测](docs/minimax-h3-a100-install-test-evaluation/minimax-h3-a100-install-test-evaluation.md)
 - [使用 Azure API Management 为 Foundry 模型自动启用低价 Flex 模式](docs/apim-foundry-flex-tier/apim-foundry-flex-tier.md)
+- [使用 Microsoft Entra ID 跨租户调用 Azure Foundry](docs/azure-foundry-entra-credential-manager/azure-foundry-entra-credential-manager.md)
+- [在 GPU 上优化 Remotion 视频渲染](docs/remotion-l4-rendering-benchmark/remotion-l4-rendering-benchmark.md)
