@@ -1,15 +1,16 @@
-# Azure 角色的克隆与修改：创建看不到计费信息的 Contributor
+# Azure 角色的克隆与修改：基于 Contributor 创建自定义角色 Executor
 
-当 Azure 内置角色不能完全满足需求时，可以创建自定义角色。但从零定义角色时，我们往往只知道用户需要完成什么工作，并不清楚这些工作分别需要哪些权限。例如，创建虚拟机除了计算权限，还可能涉及网络、存储和部署操作。
+这次实验的目标是让运维人员可以创建、修改和删除 Azure 资源，同时限制他们查看订阅费用和账单。以创建虚拟机为例，除了计算资源，还可能用到网络、存储和部署权限。与其逐项列出这些操作，我从内置的 Contributor 开始克隆，在 Azure 门户中创建了自定义角色 **Executor**。
 
-这时，**基于一个接近需求的已有角色进行克隆，再调整权限，通常比从头枚举所有权限更方便。** 本文以“用户需要 Contributor 的资源管理能力，但不能查看订阅费用和账单”为例，介绍在 Azure 门户中克隆 Contributor、调整权限并创建自定义角色的流程。
+实验中，我把 `Executor` 的可分配范围设为一个**管理组**，这样就可以在它下面的多个订阅中复用同一份角色定义。
 
 ## 目录
 
 - [一、为什么使用克隆](#一为什么使用克隆)
-- [二、明确示例的权限目标](#二明确示例的权限目标)
+- [二、Executor 的权限范围](#二executor-的权限范围)
 - [三、操作前的准备](#三操作前的准备)
-- [四、克隆 Contributor 并修改权限](#四克隆-contributor-并修改权限)
+- [四、克隆 Contributor 并配置 Executor](#四克隆-contributor-并配置-executor)
+- [五、分配角色并验证权限](#五分配角色并验证权限)
 
 ---
 
@@ -27,120 +28,81 @@ Azure 角色定义的是一组允许执行的操作，例如读取资源、创�
 
 克隆会生成一个**独立的自定义角色**，不会修改原来的内置角色，也不会复制原角色的用户分配关系。创建完成后，管理员需要另外把新角色分配给用户、组或应用。
 
-克隆也不意味着与源角色保持同步。内置角色以后增加或调整权限时，已经创建的自定义角色不会自动重新克隆；需要定期比较和维护。对于保留了 `"*"` 的自定义角色，通配符仍可能涵盖今后新增且未被排除的操作，因此克隆只是方便的起点，不等于已经完成最小权限设计å。
-
-相关概念见 [Azure 自定义角色](https://learn.microsoft.com/en-us/azure/role-based-access-control/custom-roles)。
+克隆后的角色不会自动同步 Contributor 的后续修改。不过，如果保留 `actions` 中的 `"*"`，Azure 以后新增的管理操作也可能落入授权范围。因此要定期对照[内置角色定义](https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles/privileged#contributor)检查差异。
 
 ---
 
-## 二、明确示例的权限目标
+## 二、Executor 的权限范围
 
-本文希望创建名为 **Contributor Without Billing** 的自定义角色：
+实验配置使用 `actions: ["*"]`，再用 `notActions` 排除 15 项操作或操作集合。`dataActions` 和 `notDataActions` 都为空，角色本身没有直接授予数据平面权限。
 
-| 能力å | 目标 |
+| 排除项 | 涉及的操作 |
 |---|---|
-| 创建、修改、删除一般 Azure 资源 | 保留 Contributor 的权限 |
-| 在订阅中注册资源提供程序和预览功能 | 保留；部分预览功能仍需服务方审批 |
-| 给自己或其他人分配角色 | 不允许 |
-| 创建、修改自定义角色 | 不允许 |
-| 查看 Cost Analysis、实际费用和用量明细 | 排除主要相关接口权限，并验证访问结果 |
-| 查看 MCA 账单和发票 | 不授予独立 MCA 计费角色，并清理已有授权 |
+| `Microsoft.Authorization` 下的 9 项 | 角色分配和角色定义的写入与删除、角色分配及资格计划请求、角色管理策略及其分配、提升访问权限 |
+| `Microsoft.Blueprint` 下的 2 项 | 创建、更新和删除蓝图分配 |
+| `Microsoft.Billing/*`、`Microsoft.Consumption/*`、`Microsoft.CostManagement/*`、`Microsoft.Commerce/*` | 这四个资源提供程序下的管理操作，包括读取费用和用量、管理预算和成本导出 |
 
 ---
 
 ## 三、操作前的准备
 
-准备以下信息：
-
-1. 目标订阅及其 Subscription ID。
-2. 需要被授权的用户或 Microsoft Entra 安全组。
-3. 用于操作的管理员账号：需要在相关范围具有创建自定义角色和分配角色的权限，例如订阅 Owner。**只有 MCA Billing Account Owner 并不代表已经拥有订阅 IAM 的管理权限。**
-4. 用于验收的目标账号或测试账号，确保它的其他角色不会干扰结果。
-
-虽然示例采用 MCA 订阅，但克隆角色的入口在**订阅的访问控制（IAM）**，不是在 MCA Billing Account 中。资源权限和 MCA 计费权限是两套需要分别检查的授权。
+1. 在 Azure 门户的 **Management groups（管理组）** 中找到目标管理组，记下 **Management group ID**。填写 JSON 时用这个 ID，显示名称和订阅 ID 都不能代替它。
+2. 确认管理员在目标管理组拥有 `Microsoft.Authorization/roleDefinitions/write` 权限。后续分配角色还需要在实际授权范围拥有 `Microsoft.Authorization/roleAssignments/write` 权限。只有 MCA 计费账户的 Owner 权限并不足以完成这两步。
+3. 在管理组下选一个测试订阅，准备一个测试账号。先检查账号直接获得、通过组获得和从上级继承的角色，方便判断哪些权限来自 `Executor`。
 
 ---
 
-## 四、克隆 Contributor 并修改权限
+## 四、克隆 Contributor 并配置 Executor
 
-### 1. 从 Contributor 开始克隆
+### 1. 从管理组进入角色列表
 
-1. 登录 [Azure 门户](https://portal.azure.com)。
-2. 搜索并打开 **Subscriptions（订阅）**。
-3. 选择目标订阅，进入 **Access control (IAM)（访问控制）**。
-4. 打开 **Roles（角色）**选项卡，搜索 `Contributor`。
-5. 点击 Contributor 行右侧的 **… → Clone（克隆）**。
+1. 登录 [Azure 门户](https://portal.azure.com)，打开 **Management groups（管理组）**，选择目标管理组。
+2. 进入 **Access control (IAM)（访问控制）**，打开 **Roles（角色）**，搜索 `Contributor`。
+3. 在 Contributor 行右侧选择 **… → Clone（克隆）**。
 
-![官方示例：在 Roles 列表的角色菜单中选择 Clone；本文应选择 Contributor](./clone-menu.png)
+![Azure 门户 Roles 列表中的 Clone 入口，操作时选择 Contributor](./clone-menu.png)
 
-完整入口如下：
+### 2. 填写基本信息
 
-```text
-Azure 门户
-└── Subscriptions（订阅）
-    └── 目标订阅
-        └── Access control (IAM)
-            └── Roles
-                └── Contributor → … → Clone
-```
+在 **Basics（基本信息）** 中填写以下内容。角色名称在同一 Microsoft Entra 租户内需要唯一。
 
-### 2. 填写新角色名称
+| 字段 | 实验配置 |
+|---|---|
+| Custom role name | `Executor` |
+| Description | `Grant access to use all the resources` |
+| Baseline permissions | 选择 **Clone a role**，源角色为 **Contributor** |
 
-在 **Basics（基本信息）**中设置：
+![微软官方示例中的 Basics 页面，实验使用上表中的名称和描述](./basics-values.png)
 
-- **Custom role name**：`Contributor Without Billing`。
-- **Description**：`Manage Azure resources without granting billing, consumption, or cost-management access.`
-- **Baseline permissions**：确认使用 **Clone a role**，源角色为 Contributor。
+### 3. 检查克隆得到的权限
 
-角色名称在同一 Microsoft Entra 租户内需要唯一。
+在 **Permissions（权限）** 中检查 Contributor 的原始权限，尤其是已排除的操作。后面编辑 JSON 时，可以据此确认哪些限制发生了变化。
 
-![官方示例：Basics 中填写自定义角色名称和描述；截图的 Billing Reader Plus 需替换为本文角色名称](./basics-values.png)
+![微软官方示例中的 Permissions 页面](./permissions.png)
 
-### 3. 保留 Contributor 原有的限制
+要排除单个操作，可以点击 **Exclude permissions（排除权限）**，搜索并勾选对应操作。实验用到的 `Microsoft.Billing/*` 等通配符可以在 **JSON** 选项卡里直接填写。
 
-进入 **Permissions（权限）**，可以查看克隆得到的权限定义。
+![在 Exclude permissions 中选择要排除的操作](./exclude-permissions-select.png)
 
-![官方示例：Permissions 页面可以查看、添加和排除权限；截图中的权限列表不代表 Contributor](./permissions.png)
+### 4. 将可分配范围设为管理组
 
-Contributor 的管理权限主要由以下结构组成：
+打开 **Assignable scopes（可分配范围）**。如果列表中已有目标管理组，直接核对即可。否则点击 **Add assignable scopes**，选择目标管理组。实验只保留下图这一行，**Type** 为 **Management group**。
 
-```text
-Actions: ["*"]
-NotActions: [Contributor 已经排除的操作]
-```
+![Executor 的 Assignable scopes 只有一个管理组，路径末尾的管理组 ID 已遮盖](./executor-assignable-scopes.png)
 
-`Actions` 中的 `"*"` 表示允许匹配的管理操作，`NotActions` 用于从中减去指定操作。**必须保留从 Contributor 克隆来的全部原有 NotActions**，尤其是限制角色管理的条目。不要用计费排除项覆盖整个原数组，否则可能重新开放原来被限制的能力。
+[可分配范围](https://learn.microsoft.com/en-us/azure/role-based-access-control/custom-roles#custom-role-limits)决定哪些地方可以选用这个角色。一个自定义角色的 `assignableScopes` 最多可以列出一个管理组。保存这项配置后，还要单独为用户或组分配角色。
 
-需要排除单个具体操作时，可以点击 **Exclude permissions（排除权限）**，搜索并勾选对应操作。以下截图展示的是官方示例中排除一项操作的界面。
+### 5. 在 JSON 中核对实验配置
 
-![官方示例：通过 Exclude permissions 选择要排除的具体操作](./exclude-permissions-select.png)
-
-### 4. 在 JSON 中追加计费排除项
-
-本例希望按资源提供程序排除主要计费能力，使用通配符更直接。在 **JSON → Edit（编辑）**中，向 `properties.permissions[0].notActions` 原有数组的末尾追加以下四个条目：
-
-```json
-[
-  "Microsoft.Billing/*",
-  "Microsoft.Consumption/*",
-  "Microsoft.CostManagement/*",
-  "Microsoft.Commerce/*"
-]
-```
-
-这组配置也会限制预算、成本导出及部分计费相关管理功能。它是本例的初始排除范围，不应在未经验证时视为隐藏所有费用信息的完整保证。
-
-![官方示例：JSON 选项卡支持直接编辑角色定义；本文需追加上述四项并保留 Contributor 原有排除项](./json.png)
-
-下面是一份按本文编写时的 [Contributor 官方定义](https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles/privileged#contributor)整理的完整门户 JSON 示例，也可下载 [contributor-without-billing.portal.json](./contributor-without-billing.portal.json)。**先把 `<subscription-id>` 替换成实际订阅 ID**；如果门户克隆出的 Contributor 有更新的排除项，以当前克隆结果为基础保留，再追加计费排除项。
+打开 **JSON → Edit（编辑）**。下面是实验中使用的[完整角色定义](./contributor-without-billing.portal.json)，管理组 ID 已替换为 `<management-group-id>`。复现时，保留 `/providers/Microsoft.Management/managementGroups/` 前缀，把占位符连同尖括号替换为第三节记下的管理组 ID。
 
 ```json
 {
   "properties": {
-    "roleName": "Contributor Without Billing",
-    "description": "Manage Azure resources without granting billing, consumption, or cost-management access.",
+    "roleName": "Executor",
+    "description": "Grant access to use all the resources",
     "assignableScopes": [
-      "/subscriptions/<subscription-id>"
+      "/providers/Microsoft.Management/managementGroups/<management-group-id>"
     ],
     "permissions": [
       {
@@ -148,17 +110,17 @@ NotActions: [Contributor 已经排除的操作]
           "*"
         ],
         "notActions": [
-          "Microsoft.Authorization/*/Delete",
-          "Microsoft.Authorization/*/Write",
-          "Microsoft.Authorization/elevateAccess/Action",
+          "Microsoft.Authorization/roleAssignments/write",
+          "Microsoft.Authorization/roleAssignments/delete",
+          "Microsoft.Authorization/roleDefinitions/write",
+          "Microsoft.Authorization/roleDefinitions/delete",
+          "Microsoft.Authorization/roleAssignmentScheduleRequests/*",
+          "Microsoft.Authorization/roleEligibilityScheduleRequests/*",
+          "Microsoft.Authorization/roleManagementPolicies/*",
+          "Microsoft.Authorization/roleManagementPolicyAssignments/*",
+          "Microsoft.Authorization/elevateAccess/action",
           "Microsoft.Blueprint/blueprintAssignments/write",
           "Microsoft.Blueprint/blueprintAssignments/delete",
-          "Microsoft.Compute/galleries/share/action",
-          "Microsoft.Purview/consents/write",
-          "Microsoft.Purview/consents/delete",
-          "Microsoft.Resources/deploymentStacks/manageDenySetting/action",
-          "Microsoft.Subscription/cancel/action",
-          "Microsoft.Subscription/enable/action",
           "Microsoft.Billing/*",
           "Microsoft.Consumption/*",
           "Microsoft.CostManagement/*",
@@ -172,14 +134,31 @@ NotActions: [Contributor 已经排除的操作]
 }
 ```
 
-### 5. 确认可分配范围并创建
+保存 JSON 后，回到 **Permissions** 和 **Assignable scopes**，核对排除项和管理组路径。
 
-在 **Assignable scopes（可分配范围）**中确认目标订阅，编辑 JSON 后也要核对这里的范围。
+![微软官方示例中的 JSON 编辑入口](./json.png)
 
-![官方示例：Assignable scopes 指定自定义角色可以在哪些范围分配](./assignable-scopes.png)
+### 6. 创建或更新角色
 
-可分配范围表示“这个角色可以在哪里使用”，**不会自动给任何用户授权**。
+首次创建时，选择 **Review + create（查看 + 创建）**，确认角色名称、权限和范围后点击 **Create（创建）**。如果列表中已有 `Executor`，从 **Roles → Executor → … → Edit** 打开角色编辑器。第 4 步的实验截图来自编辑已有角色的页面，所以最后一个选项卡显示 **Review + update**。
 
-完成设置后，在 **Review + create（查看 + 创建）**中核对角色名称、权限和范围，再点击 **Create（创建）**。如果刚创建的角色未立即出现在列表中，等待几分钟并刷新。
+![微软官方示例中的 Review + create 页面](./review-create.png)
 
-![官方示例：Review + create 页面用于检查并创建自定义角色](./review-create.png)
+门户操作可参考微软的[创建或更新 Azure 自定义角色](https://learn.microsoft.com/en-us/azure/role-based-access-control/custom-roles-portal)。
+
+---
+
+## 五、分配角色并验证权限
+
+假设管理组下有订阅 A 和订阅 B，运维人员只负责订阅 A。此时可以在订阅 A 的 **Access control (IAM) → Add → Add role assignment** 中选择 `Executor`，将它分配给测试账号。这样，订阅 B 不会从这次分配中获得授权。如果把角色直接分配在管理组上，[下级订阅也会继承这次分配](https://learn.microsoft.com/en-us/azure/role-based-access-control/scope-overview)。
+
+用测试账号登录 Azure 门户，按下表验证。下表列出的是验收目标，截图仅展示角色的可分配范围。
+
+| 验证项 | 操作与预期 |
+|---|---|
+| 资源管理 | 在订阅 A 的测试资源组内创建测试资源、修改标签并删除，确认日常操作可以完成。 |
+| 角色管理 | 在订阅 A 的 IAM 中查看账号的有效权限，确认没有写入角色分配或修改角色定义的权限。 |
+| 费用与用量 | 在订阅 A 打开 **Cost Management → Cost analysis**，核对能否读取实际金额和用量明细。选择已有费用的时间段，避免把没有数据误判为没有权限。 |
+| 账单与发票 | 如果使用 MCA，另行检查测试账号在计费账户、Billing Profile 和 Invoice Section 上的角色，确认是否仍可访问账单或发票。 |
+
+如果账号仍能看到费用，先检查它是否还保留了 Contributor 或其他可以读取费用的角色。[Azure RBAC 的 `notActions`](https://learn.microsoft.com/en-us/azure/role-based-access-control/role-definitions#notactions) 只从当前角色中减去操作，其他角色授予的权限仍然有效。还要核对[计费范围的授权和费用可见性设置](https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/assign-access-acm-data)。

@@ -1,9 +1,9 @@
 {
   "properties": {
-    "roleName": "Contributor Without Billing",
-    "description": "Manage Azure resources without granting billing, consumption, or cost-management access.",
+    "roleName": "Executor",
+    "description": "Grant access to use all the resources",
     "assignableScopes": [
-      "/subscriptions/<subscription-id>"
+      "/providers/Microsoft.Management/managementGroups/<management-group-id>"
     ],
     "permissions": [
       {
@@ -11,17 +11,17 @@
           "*"
         ],
         "notActions": [
-          "Microsoft.Authorization/*/Delete",
-          "Microsoft.Authorization/*/Write",
-          "Microsoft.Authorization/elevateAccess/Action",
+          "Microsoft.Authorization/roleAssignments/write",
+          "Microsoft.Authorization/roleAssignments/delete",
+          "Microsoft.Authorization/roleDefinitions/write",
+          "Microsoft.Authorization/roleDefinitions/delete",
+          "Microsoft.Authorization/roleAssignmentScheduleRequests/*",
+          "Microsoft.Authorization/roleEligibilityScheduleRequests/*",
+          "Microsoft.Authorization/roleManagementPolicies/*",
+          "Microsoft.Authorization/roleManagementPolicyAssignments/*",
+          "Microsoft.Authorization/elevateAccess/action",
           "Microsoft.Blueprint/blueprintAssignments/write",
           "Microsoft.Blueprint/blueprintAssignments/delete",
-          "Microsoft.Compute/galleries/share/action",
-          "Microsoft.Purview/consents/write",
-          "Microsoft.Purview/consents/delete",
-          "Microsoft.Resources/deploymentStacks/manageDenySetting/action",
-          "Microsoft.Subscription/cancel/action",
-          "Microsoft.Subscription/enable/action",
           "Microsoft.Billing/*",
           "Microsoft.Consumption/*",
           "Microsoft.CostManagement/*",
