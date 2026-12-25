@@ -1,0 +1,11 @@
+/.venv/
+/assets/*
+!/assets/limonaia/
+/cache/
+/render/
+/preview/
+/sound/*.wav
+/*.blend*
+/*.mp4
+__pycache__/
+.ruff_cache/

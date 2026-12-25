@@ -35,3 +35,4 @@
 - [使用 Microsoft Entra ID 跨租户调用 Azure Foundry](docs/azure-foundry-entra-credential-manager/azure-foundry-entra-credential-manager.md)
 - [在 GPU 上优化 Remotion 视频渲染](docs/remotion-l4-rendering-benchmark/remotion-l4-rendering-benchmark.md)
 - [Azure Marketplace SaaS 订阅履约与发布指南](docs/azure-marketplace-saas-publishing/azure-marketplace-saas-publishing.md)
+- [如何用 Codex、Python 和 Blender 制作短片](docs/blender-python-courtyard-walk/blender-python-courtyard-walk.md)
