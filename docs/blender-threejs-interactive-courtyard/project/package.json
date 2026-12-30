@@ -1,0 +1,26 @@
+{
+  "name": "limonaia-three",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "tsc --noEmit",
+    "dev": "node build.mjs --web && python3 -m http.server 4173 --bind 127.0.0.1 -d dist",
+    "test": "node qa/run.cjs && node qa/drive.cjs",
+    "test:tour": "FULL=1 node qa/drive.cjs",
+    "test:survey": "node qa/survey.cjs",
+    "test:touch": "node qa/engines.cjs touch",
+    "test:walk": "node qa/navigation.cjs"
+  },
+  "dependencies": {
+    "esbuild": "^0.28.1",
+    "meshoptimizer": "^1.1.1",
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.176.0",
+    "playwright-core": "1.63.0",
+    "prettier": "3.6.2",
+    "typescript": "5.9.3"
+  }
+}

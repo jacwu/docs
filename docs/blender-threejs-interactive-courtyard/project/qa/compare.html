@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#132620">
+<link rel="icon" href="data:,">
+<title>柠檬庭院 · 同机位对照</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--accent:#f9d784;--split:50%}
+body{background:#101e19;color:#fbf6ea;margin:0;padding:20px;font:14px/1.5 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+main{margin:auto;max-width:min(1760px,max(850px,calc((100vh - 210px)*1.77778)))}
+header,nav,footer,.select,.switch{display:flex;align-items:center;gap:14px}
+header,footer,nav{justify-content:space-between}
+header{margin:0 auto 18px}
+h1{display:flex;align-items:center;font-size:16px;letter-spacing:.12em;gap:16px;font-weight:500;margin:0}
+em{font:italic 34px/.95 Georgia,serif;letter-spacing:-2px;color:var(--accent)}
+span,button{white-space:nowrap}
+#still{width:100%;height:auto;aspect-ratio:16/9;position:relative;overflow:hidden;border-radius:10px;isolation:isolate;user-select:none;background:#24372d}
+img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+#film{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+#bar{position:absolute;top:0;bottom:0;left:var(--split);width:2px;transform:translateX(-50%);background:white;box-shadow:0 0 3px #0008}
+#bar::after{content:"‹  ›";font:25px Georgia;letter-spacing:1px;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:42px;height:42px;line-height:38px;border:2px solid white;background:#10271aaa;border-radius:50%;text-align:center;white-space:pre}
+#scrub{margin:0;position:absolute;inset:0;width:100%;height:100%;appearance:none;cursor:ew-resize;opacity:0;touch-action:pan-y}
+#scrub::-webkit-slider-thumb{appearance:none;width:1px;height:1px}
+#scrub::-moz-range-thumb{width:1px;height:1px}
+#still:focus-within{outline:1px solid #ffdb80}
+.tag{position:absolute;top:16px;padding:6px 13px;border:1px solid #fff4;font-size:13px;background:#101b17ba;border-radius:20px;pointer-events:none}
+#left{left:16px}
+#right{right:16px}
+nav{margin:15px 0;flex-wrap:wrap}
+button,select{border:1px solid #ffffff42;background:#20352c;padding:9px 16px;border-radius:22px;color:inherit;font:inherit;cursor:pointer}
+button:hover,select:hover{background:#304a3e}
+button.active{background:#ffe3a1;color:#1b2e27}
+button:focus-visible,select:focus-visible{outline:2px solid var(--accent)}
+.switch{gap:5px}
+.select{gap:6px}
+.select button{font:20px/1.1 system-ui;width:40px;height:40px;padding:0}
+#num,footer{font-size:12px;font-variant-numeric:tabular-nums;color:#bdd0c3}
+footer{border-top:1px solid #ffffff21;padding-top:12px}
+@media(max-width:680px){body{padding:12px}h1{font-size:13px;gap:11px}em{font-size:27px}#num{font-size:11px}select,button{padding:7px 10px}.tag{font-size:11px;top:7px;padding:4px 9px}#left{left:7px}#right{right:7px}.select{width:100%}select{flex:1}#bar::after{font-size:17px;line-height:25px;height:29px;width:29px}footer{align-items:flex-start;flex-direction:column;gap:6px}nav{gap:10px}}
+</style>
+<main>
+<header><h1><em>Limonaia</em>同机位对照</h1><span id="num"></span></header>
+<div id="still">
+ <img id="game" alt="浏览器实时渲染">
+ <img id="film" alt="短片成片截图">
+ <div id="bar"></div>
+ <span class="tag" id="left">原片 · Cycles</span>
+ <span class="tag" id="right">实机 · Three.js</span>
+ <input id="scrub" type="range" min="0" max="100" step="0.1" value="50" aria-label="原片所占比例">
+</div>
+<nav>
+ <div class="select"><button id="prev" aria-label="上一机位">‹</button><select id="camera" aria-label="选择机位"></select><button id="next" aria-label="下一机位">›</button></div>
+ <div class="switch">
+  <button data-view="100">看原片</button>
+  <button data-view="50" class="active">拖动对比</button>
+  <button data-view="0">看实机</button>
+ </div>
+</nav>
+<footer><div>拖动竖线比较细节，按左右方向键切换机位。</div><div>1920 × 1080　·　实机采用高清档，已隐藏界面</div></footer>
+</main>
+<script>
+const frames=/* frames */
+const id=v=>document.getElementById(v)
+let current=0
+function show(i){
+ current=(frames.length+i)%frames.length
+ const item=frames[current]
+ id('camera').value=String(current)
+ id('film').src=item.film
+ id('game').src=item.game
+ id('num').textContent=((item.i-1)/30).toFixed(2)+' 秒　/　第 '+item.i+' 帧'
+}
+function ratio(v){
+ id('scrub').value=v
+ id('still').style.setProperty('--split',v+'%')
+ id('left').hidden=v<24
+ id('right').hidden=v>76
+ id('bar').hidden=v==0||v==100
+ const mode=v==0||v==100?v:50
+ document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',+b.dataset.view===mode))
+}
+frames.forEach((item,i)=>id('camera').add(new Option(String(i+1).padStart(2,'0')+'　'+item.name,i)))
+id('camera').onchange=e=>show(+e.target.value)
+id('prev').onclick=()=>show(current-1)
+id('next').onclick=()=>show(current+1)
+id('scrub').oninput=e=>ratio(+e.target.value)
+for(let b of document.querySelectorAll('[data-view]'))b.onclick=()=>ratio(+b.dataset.view)
+document.onkeydown=e=>{
+ if(e.target.tagName==='SELECT')return
+ if(['ArrowLeft','ArrowRight'].includes(e.code)){e.preventDefault();show(current+(e.code==='ArrowLeft'?-1:1))}
+}
+show(0)
+</script>
+</html>

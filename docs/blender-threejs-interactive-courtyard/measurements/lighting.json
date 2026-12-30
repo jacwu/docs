@@ -1,0 +1,62 @@
+[
+  {
+    "frame": 1,
+    "meanAbsoluteErrorRGB": 0.560624,
+    "maxAbsoluteErrorRGB": 117,
+    "pixelsWithAnyChannelDifferenceAbove5": 17672
+  },
+  {
+    "frame": 334,
+    "meanAbsoluteErrorRGB": 0.00899,
+    "maxAbsoluteErrorRGB": 5,
+    "pixelsWithAnyChannelDifferenceAbove5": 0
+  },
+  {
+    "frame": 449,
+    "meanAbsoluteErrorRGB": 0.007036,
+    "maxAbsoluteErrorRGB": 4,
+    "pixelsWithAnyChannelDifferenceAbove5": 0
+  },
+  {
+    "frame": 501,
+    "meanAbsoluteErrorRGB": 0.006776,
+    "maxAbsoluteErrorRGB": 3,
+    "pixelsWithAnyChannelDifferenceAbove5": 0
+  },
+  {
+    "frame": 621,
+    "meanAbsoluteErrorRGB": 0.000225,
+    "maxAbsoluteErrorRGB": 3,
+    "pixelsWithAnyChannelDifferenceAbove5": 0
+  },
+  {
+    "frame": 813,
+    "meanAbsoluteErrorRGB": 0.001234,
+    "maxAbsoluteErrorRGB": 3,
+    "pixelsWithAnyChannelDifferenceAbove5": 0
+  },
+  {
+    "frame": 958,
+    "meanAbsoluteErrorRGB": 0.021143,
+    "maxAbsoluteErrorRGB": 14,
+    "pixelsWithAnyChannelDifferenceAbove5": 280
+  },
+  {
+    "frame": 1147,
+    "meanAbsoluteErrorRGB": 0.105716,
+    "maxAbsoluteErrorRGB": 62,
+    "pixelsWithAnyChannelDifferenceAbove5": 154
+  },
+  {
+    "frame": 1247,
+    "meanAbsoluteErrorRGB": 0.739343,
+    "maxAbsoluteErrorRGB": 40,
+    "pixelsWithAnyChannelDifferenceAbove5": 31043
+  },
+  {
+    "frame": 1359,
+    "meanAbsoluteErrorRGB": 0.58084,
+    "maxAbsoluteErrorRGB": 20,
+    "pixelsWithAnyChannelDifferenceAbove5": 17673
+  }
+]

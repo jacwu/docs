@@ -1,0 +1,152 @@
+[
+  {
+    "frame": 1,
+    "width": 1920,
+    "height": 1080,
+    "quality": 2,
+    "culled": {
+      "triangles": 2147239,
+      "calls": 121
+    },
+    "all": {
+      "triangles": 2450284,
+      "calls": 156
+    },
+    "changedPixels": 0
+  },
+  {
+    "frame": 334,
+    "width": 1920,
+    "height": 1080,
+    "quality": 2,
+    "culled": {
+      "triangles": 1654959,
+      "calls": 72
+    },
+    "all": {
+      "triangles": 2450284,
+      "calls": 156
+    },
+    "changedPixels": 0
+  },
+  {
+    "frame": 449,
+    "width": 1920,
+    "height": 1080,
+    "quality": 2,
+    "culled": {
+      "triangles": 1221366,
+      "calls": 62
+    },
+    "all": {
+      "triangles": 2450284,
+      "calls": 156
+    },
+    "changedPixels": 0
+  },
+  {
+    "frame": 501,
+    "width": 1920,
+    "height": 1080,
+    "quality": 2,
+    "culled": {
+      "triangles": 1029336,
+      "calls": 42
+    },
+    "all": {
+      "triangles": 2515156,
+      "calls": 160
+    },
+    "changedPixels": 0
+  },
+  {
+    "frame": 621,
+    "width": 1920,
+    "height": 1080,
+    "quality": 2,
+    "culled": {
+      "triangles": 984424,
+      "calls": 35
+    },
+    "all": {
+      "triangles": 2450284,
+      "calls": 155
+    },
+    "changedPixels": 0
+  },
+  {
+    "frame": 813,
+    "width": 1920,
+    "height": 1080,
+    "quality": 2,
+    "culled": {
+      "triangles": 1084133,
+      "calls": 38
+    },
+    "all": {
+      "triangles": 2450284,
+      "calls": 155
+    },
+    "changedPixels": 0
+  },
+  {
+    "frame": 958,
+    "width": 1920,
+    "height": 1080,
+    "quality": 2,
+    "culled": {
+      "triangles": 1922834,
+      "calls": 136
+    },
+    "all": {
+      "triangles": 2450284,
+      "calls": 156
+    },
+    "changedPixels": 0
+  },
+  {
+    "frame": 1147,
+    "width": 1920,
+    "height": 1080,
+    "quality": 2,
+    "culled": {
+      "triangles": 1575138,
+      "calls": 108
+    },
+    "all": {
+      "triangles": 2450284,
+      "calls": 155
+    },
+    "changedPixels": 0
+  },
+  {
+    "frame": 1247,
+    "width": 1920,
+    "height": 1080,
+    "quality": 2,
+    "culled": {
+      "triangles": 1030661,
+      "calls": 80
+    },
+    "all": {
+      "triangles": 2450284,
+      "calls": 155
+    },
+    "changedPixels": 0
+  },
+  {
+    "frame": 1359,
+    "width": 1920,
+    "height": 1080,
+    "quality": 2,
+    "culled": {
+      "triangles": 975180,
+      "calls": 63
+    },
+    "all": {
+      "triangles": 2450284,
+      "calls": 155
+    },
+    "changedPixels": 0
+  }
+]

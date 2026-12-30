@@ -1,0 +1,2 @@
+Minimum clearance along route 0.2974560000000004 at frame 40
+Simulated frames 160000 travel in metres 6240.72 minimum clearance 0.2072 max step 0.2349

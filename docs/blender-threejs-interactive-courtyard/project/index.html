@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#193830">
+<title>Limonaia · 柠檬庭院</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23254736'/%3E%3Cellipse cx='18' cy='23' rx='9' ry='13' fill='%23f7d276' transform='rotate(42 18 23)'/%3E%3Cpath d='M22 10Q30 1 36 9Q31 14 22 10' fill='%239BB884'/%3E%3C/svg%3E">
+<style>/* CSS */</style>
+</head>
+<body class="boot">
+<svg xmlns="http://www.w3.org/2000/svg" class="shelf" aria-hidden="true">
+<defs>
+ <symbol id="lemon" viewBox="0 0 48 48">
+  <path d="M9 41c-2-1-4 0-4-4 0-2 2-4 2-6-1-10 6-19 17-20 2 0 4-2 6 0s1 3 2 5c4 11-7 23-18 23-2 0-3 3-5 2Z" fill="#f8d378" stroke="none"/>
+  <path d="M29 11c3-5 9-7 16-6-1 7-9 12-16 6Zm-3-2c-1-6-6-8-12-7 4 5 7 8 12 7Z" fill="#d9e5b1" stroke="none"/>
+  <path d="M28 12q3-5 2-9" stroke="#ecedc3" stroke-width="1.6"/>
+  <path d="M11 30q1-10 10-14" stroke="#fff4cb" stroke-width="1.85"/>
+ </symbol>
+ <symbol id="play" viewBox="0 0 24 24"><path d="M7 4.8c0-.7.6-1 1.2-.6l11.2 7a.95.95 0 010 1.6L8.2 19.9c-.6.4-1.2 0-1.2-.6Z"/></symbol>
+ <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3"/></symbol>
+ <symbol id="photo" viewBox="0 0 24 24"><rect x="2.2" y="6.6" width="19.6" height="14" rx="3"/><path d="m8 6.6 1.4-3h5.2l1.4 3"/><circle cx="12" cy="13.5" r="4"/></symbol>
+ <symbol id="tuning" viewBox="0 0 24 24"><path d="M3 7h3m6 0h9M3 17h10m6 0h2"/><circle cx="9" cy="7" r="3"/><circle cx="16" cy="17" r="3"/></symbol>
+ <symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></symbol>
+ <symbol id="pin" viewBox="0 0 24 24"><path d="M19.5 10c0 5.7-7.5 12-7.5 12S4.5 15.7 4.5 10a7.5 7.5 0 0115 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+ <symbol id="chev" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+ <symbol id="mouse" viewBox="0 0 24 24"><rect x="5.5" y="2" width="13" height="20" rx="6.5"/><path d="M12 6v4"/></symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+</defs></svg>
+<canvas id="viewport" tabindex="0" aria-label="柠檬庭院三维场景。W A S D 移动，拖动鼠标或用方向键调整视线。"></canvas>
+<div id="flash"></div>
+<main id="hud">
+ <div class="header">
+  <div class="wordmark"><svg><use href="#lemon"/></svg><span>Limonaia</span><i></i><b>柠檬庭院</b></div>
+  <nav class="controls">
+   <button class="glass tourBtn" id="tour" title="自动漫游 · T"><svg><use href="#play"/></svg><span>自动漫游</span></button>
+   <button class="glass round" id="snap" aria-label="拍照" title="保存照片 · F"><svg><use href="#photo"/></svg></button>
+   <button class="glass round" id="options" aria-label="设置与操作" title="设置与操作 · Esc"><svg><use href="#tuning"/></svg></button>
+   <button class="glass round" id="full" aria-label="全屏" title="切换全屏"><svg><use href="#expand"/></svg></button>
+  </nav>
+ </div>
+ <div class="footer">
+  <button class="glass" id="where" title="切换地点 · 1 – 7" aria-expanded="false"><svg><use href="#pin"/></svg><span id="location">别墅前庭</span><svg class="chev"><use href="#chev"/></svg></button>
+  <div id="guide" class="glass">
+   <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移动</span><i></i>
+   <span><svg><use href="#mouse"/></svg>拖动看向四周</span><i></i>
+   <span><kbd>Shift</kbd> 快走</span><i></i><span><kbd>H</kbd> 隐藏界面</span>
+  </div>
+  <div id="tourbar" class="glass">
+   <button id="hold" aria-label="暂停或继续"><svg><use href="#pause"/></svg></button>
+   <span id="stamp">00:00</span><input type="range" id="scrub" min="0" max="46" value="0" step="0.02" aria-label="漫游进度"><span>00:46</span>
+   <i></i><button id="leave">自由行走</button>
+  </div>
+ </div>
+ <section class="panel" id="places" hidden>
+  <div class="caption"><span>选择地点</span><button class="small" aria-label="关闭" data-dismiss><svg><use href="#close"/></svg></button></div>
+  <div id="views"></div>
+ </section>
+ <section class="panel" id="settings" hidden>
+  <div class="caption">漫游设置<button class="small" data-dismiss aria-label="关闭"><svg><use href="#close"/></svg></button></div>
+  <label for="quality">画质</label>
+  <div id="quality"><button data-q="0">流畅</button><button data-q="1">标准</button><button data-q="2">高清</button><button data-q="3">极清</button></div>
+  <div class="setting"><label for="exposure">曝光补偿</label><input type="range" id="exposure" min="-1.5" max="1.5" value="0" step="0.1"><output id="ev">0 EV</output></div>
+  <div class="setting"><label for="sensitivity">转向速度</label><input type="range" id="sensitivity" min="0.3" max="2.5" value="1" step="0.1"><output id="speed">1×</output></div>
+  <div class="setting"><label for="bob">行走时轻微起伏</label><input type="checkbox" id="bob"></div>
+  <div class="setting"><label for="perf">显示实时帧率</label><input type="checkbox" id="perf"></div>
+  <div class="keylist">
+   <div><span>行走 / 快走 / 蹲下</span><b>WASD / Shift / C</b></div>
+   <div><span>调整视角</span><b>拖动 / 方向键</b></div>
+   <div><span>鼠标跟随 / 释放光标</span><b>单击画面 / Esc</b></div>
+   <div><span>漫游 / 拍照 / 隐藏界面</span><b>T / F / H</b></div>
+   <div><span>切换地点 / 回到起点</span><b>1 – 7 / R</b></div>
+  </div>
+  <div class="touchHelp">左侧摇杆行走，右侧滑动调整视角。点击左下方的地点名称可以切换机位。</div>
+  <button class="resume" id="resume" data-dismiss>继续探索<svg><use href="#arrow"/></svg></button>
+ </section>
+ <div id="joy"><div id="nub"></div></div>
+ <div id="tip" role="status"></div>
+ <div id="fps" hidden></div>
+</main>
+<div id="load">
+ <div class="intro">
+  <svg><use href="#lemon"/></svg>
+  <h1>Limonaia</h1>
+  <p>柠 檬 庭 院</p>
+  <div class="line"><div id="bar"></div></div>
+  <span id="progress">正在载入庭院</span>
+  <button id="retry" hidden>重新载入</button>
+ </div>
+</div>
+<!-- ASSETS -->
+<script>/* JS */</script>
+</body></html>

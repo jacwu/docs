@@ -1,0 +1,11 @@
+node_modules/
+.venv/
+__pycache__/
+.DS_Store
+build/
+dist/
+Limonaia.html
+qa/*.jpg
+qa/editor.js
+qa/pairs/
+qa/survey/

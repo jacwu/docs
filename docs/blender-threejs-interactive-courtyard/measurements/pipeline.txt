@@ -1,0 +1,12 @@
+Blender 5.2.1 LTS · Limonaia_rebuilt_master.blend
+SPP=196 VERTEX_SPP=158 BOUNCES=5
+
+Exported 885 meshes, after grid reduction 8590942 triangles
+Simplified world: 2306241 triangles, 3015977 vertices.
+rig 692 poses 2784144 bytes
+World 3051889 verts, 2306241 triangles; 23003 charts 4096 3968 texture area 15480266
+Free area 177.70 m², valid route samples 1380 of 1380
+Surface samples: 6678694
+154 spatial batches; 3177203 vertices 2449324 triangles
+GLB 69415156 bytes • 154 meshes • 84 textures
+Standalone HTML 76.7 MiB
